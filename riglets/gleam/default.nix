@@ -1,13 +1,11 @@
 _:
-{ pkgs, ... }:
-{
+{ pkgs, ... }: {
   config.riglets.gleam = {
     tools = [
       pkgs.gleam
       pkgs.erlang
       pkgs.nodejs_24
     ];
-
     meta = {
       description = "Gleam compiler, Erlang/OTP and Node.js, plus conventions for Gleam development";
       intent = "cookbook";
@@ -19,8 +17,8 @@ _:
         "Compiling Gleam projects to JavaScript"
       ];
       keywords = [ "gleam" "erlang" "beam" "javascript" "node" ];
-    };
 
+    };
     docs = ./docs;
   };
 }

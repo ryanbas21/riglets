@@ -12,6 +12,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     rigup.url = "github:YPares/rigup.nix";
+
   };
   outputs = { nixpkgs, rigup, ... }@inputs:
     let
@@ -49,6 +50,10 @@
         rescript = {
           path = ./templates/rescript;
           description = "ReScript project with a rigup rig";
+        };
+        elm = {
+          path = ./templates/elm;
+          description = "Elm project with a rigup rig";
         };
       };
 

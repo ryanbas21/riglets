@@ -1,20 +1,13 @@
 _:
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 let
-  cfg = config.haskell;
   hp = pkgs.haskellPackages;
-  ghc = hp.ghcWithPackages (ps: map (n: ps.${n}) cfg.packages);
 in
 {
-  options.haskell.packages = lib.mkOption {
-    type = lib.types.listOf lib.types.str;
-    default = [ ];
-    description = "Haskell libraries available to ghc/ghci in the rig";
-  };
 
   config.riglets.haskell = {
     tools = [
-      ghc
+      hp.ghc
       hp.cabal-install
       hp.haskell-language-server
       hp.fourmolu

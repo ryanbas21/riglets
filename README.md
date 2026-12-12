@@ -21,6 +21,7 @@ templates/<name>/                     # project template per ecosystem
 | `gleam` | Gleam compiler and LSP, Erlang/OTP, Node.js 24 |
 | `ocaml` | opam + system build tools + Node.js. OCaml compiler, dune, LSP, ocamlformat and Melange come from the project's opam switch. |
 | `rescript` | Node.js 24 and pnpm; projects pin their own ReScript compiler and editor tooling. |
+| `elm` | Elm compiler, language server, formatter, test runner, review tool, elm-watch, and Node.js 24. |
 
 ## Setup (once per machine)
 
@@ -69,6 +70,7 @@ Create the rig first, then run the language's own init inside it:
 - **Gleam:** `gleam new my_app`, then `cd my_app && gleam deps download`. Use `gleam run`, `gleam test`, and `gleam format`; the rig includes Erlang/OTP for BEAM projects and Node.js for JavaScript projects.
 - **Melange:** start from the OCaml template (`#ocaml`); add and pin Melange in the project's opam dependencies and configure its Dune integration. Node.js is included in the OCaml rig for running the generated JavaScript. Follow the Melange docs matching the version pinned by the project.
 - **ReScript:** add the compiler as a project dev dependency with `pnpm add -D rescript`, then follow the initializer and configuration instructions for that pinned ReScript version. Build with `pnpm exec rescript build`.
+- **Elm** Still use Elm's installation commands to initialize your project, and manage deps with elm.json
 
 ## Customize a project's rig
 
@@ -79,8 +81,6 @@ Everything lives in the project's `rigup.toml`:
 my-riglets = ["haskell"]          # riglets from this repo (flake input name = my-riglets)
 rigup = ["code-search"]           # riglets from rigup itself
 
-[rigs.default.config.haskell]     # haskell riglet option: libs visible to ghc/ghci
-packages = ["bytestring", "text", "containers", "megaparsec"]
 ```
 
 The key on the left must match a flake input name (`self` means the project's own `riglets/`).
@@ -126,9 +126,3 @@ self:
 ```
 
 To share tools across riglets, import another riglet, e.g. `imports = [ self.inputs.rigup.riglets.code-search ];`
-
-## Gotchas
-
-- `git add -A` after creating any file. Untracked files are invisible to flakes.
-- `checkRigs = true` / `checkRiglets = true` in `flake.nix` makes `nix flake check` build every rig and riglet. It's currently off.
-- Skills in rigs are project-scoped. Global skills for pi are managed in the NixOS config, not here.
