@@ -65,6 +65,5 @@
           packages = with pkgs; [ ];
         };
       });
-    }
-  };
+    };
 }
