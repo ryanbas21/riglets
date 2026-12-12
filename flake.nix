@@ -13,24 +13,39 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     rigup.url = "github:YPares/rigup.nix";
   };
-
   outputs = { nixpkgs, rigup, ... }@inputs:
-    nixpkgs.lib.recursiveUpdate
-      (rigup { inherit inputs; projectUri = "ryanbas21/riglets"; })
-      {
-        templates = {
-          haskell = {
-            path = ./templates/haskell;
-            description = "Haskell project with a rigup rig";
-          };
-          typescript = {
-            path = ./templates/typescript;
-            description = "TypeScript project with a rigup rig";
-          };
-          ocaml = {
-            path = ./templates/ocaml;
-            description = "OCaml project with a rigup rig";
-          };
+    let
+      systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
+      rigupOutputs = rigup { inherit inputs; projectUri = "ryanbas21/riglets"; };
+    in
+    nixpkgs.lib.recursiveUpdate rigupOutputs {
+      templates = {
+        haskell = {
+          path = ./templates/haskell;
+          description = "Haskell project with a rigup rig";
+        };
+        typescript = {
+          path = ./templates/typescript;
+          description = "TypeScript project with a rigup rig";
+        };
+        ocaml = {
+          path = ./templates/ocaml;
+          description = "OCaml project with a rigup rig";
+        };
+        purescript = {
+          path = ./templates/purescript;
+          description = "purescript project with a rigup rig";
         };
       };
+
+      devShells = forAllSystems (pkgs: {
+        default = pkgs.mkShell {
+          packages = with pkgs; [
+            # Add the toolchains you use across the riglets/templates, e.g.:
+            # ghc cabal-install nodejs ocaml purescript
+          ];
+        };
+      });
+    };
 }
