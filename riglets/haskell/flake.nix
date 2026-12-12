@@ -1,5 +1,5 @@
 {
-  description = "Haskell project";
+  description = "My Riglets :)";
 
   nixConfig = {
     extra-substituters = [ "https://cache.numtide.com" "https://rigup.cachix.org" ];
@@ -17,7 +17,7 @@
 
   outputs = { nixpkgs, rigup, ... }@inputs:
     let
-      base = rigup { inherit inputs; projectUri = "ryanbas21/CHANGEME"; };
+      base = rigup { inherit inputs; projectUri = "ryanbas21/riglets"; };
     in
     nixpkgs.lib.recursiveUpdate base {
       devShells = nixpkgs.lib.mapAttrs (_: rigs: { default = rigs.default.shell; }) base.rigs;

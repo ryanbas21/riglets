@@ -2,4 +2,4 @@
 my-riglets = ["haskell"]
 
 [rigs.default.config.haskell]
-packages = ["bytestring", "text", "containers", "megaparsec", "attoparsec", "QuickCheck", "tasty", "tasty-hunit", "tasty-quickcheck"]
+packages = ["bytestring", "text", "containers", "QuickCheck", "tasty", "tasty-hunit", "tasty-quickcheck"]
