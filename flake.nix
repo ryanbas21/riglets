@@ -21,8 +21,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Default model-routing policy. Consumers can override this input.
+    # Keep the repository root: this is a non-flake input, so the consumer
+    # addresses the config/model-router path explicitly.
     model-router = {
-      url = "github:ryanbas21/riglets/feat/agent-riglets?dir=config/model-router";
+      url = "github:ryanbas21/riglets/feat/agent-riglets";
       flake = false;
     };
     # Official Obsidian agent skills, exposed by the obsidian riglet.
@@ -63,5 +65,6 @@
           packages = with pkgs; [ ];
         };
       });
-    };
+    }
+  };
 }
