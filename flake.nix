@@ -37,6 +37,10 @@
           path = ./templates/purescript;
           description = "purescript project with a rigup rig";
         };
+        rescript = {
+          path = ./templates/rescript;
+          description = "ReScript project with a rigup rig";
+        };
       };
 
       devShells = forAllSystems (pkgs: {
