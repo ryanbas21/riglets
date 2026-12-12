@@ -14,18 +14,6 @@ You need Nix with flakes enabled.
 nix profile add github:YPares/rigup.nix#rigup
 ```
 
-| Riglet | Provides |
-| ------------ | ------------------------------------------------------------------------ |
-| `pi` | Pi harness and Bun runtime |
-| `pi-personal` | Personal Pi settings, model-router defaults, and personal agent utilities |
-| `obsidian` | Shared Obsidian vault workflow skill |
-| `haskell` | ghc (with configurable libs), cabal, HLS, fourmolu, hlint, ghcid |
-| `typescript` | node 24, pnpm, tsc, typescript-language-server |
-| `ocaml` | opam + system build tools. Compiler, dune, LSP come from an opam switch. |
-| `gleam` | Gleam compiler and LSP, Erlang/OTP, Node.js 24 |
-| `purescript` | PureScript compiler and tooling. |
-| `rescript` | Node.js 24 and pnpm; projects pin their own ReScript compiler and editor tooling. |
-
 On older Nix versions, use `nix profile install` instead of `nix profile add`.
 
 When prompted, allow the `rigup.cachix.org` and `cache.numtide.com` binary caches. They avoid rebuilding dependencies locally.
@@ -159,18 +147,17 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 
 ## Available riglets
 
-# | Riglet | Tools / purpose | | --- | --- |
-
+| Riglet | Tools / purpose |
+| --- | --- |
 | `pi` | Rigup's Pi entrypoint and Bun runtime |
 | `pi-personal` | Personal Pi settings, extensions, model-router input, Herdr config, utilities and personal skills |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
-
-> > > > > > > | `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; optional GHC package set |
-> > > > > > > | `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
-> > > > > > > | `ocaml` | opam and system build tools; compiler, Dune and editor tools are managed by the project's opam switch |
-> > > > > > > | `gleam` | Gleam compiler and language server, Erlang/OTP and Node.js 24 |
-> > > > > > > | `purescript` | PureScript compiler, Spago, Node.js 24 and esbuild |
-> > > > > > > | `rescript` | Node.js 24 and pnpm; projects pin their ReScript compiler and editor tooling |
+| `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; optional GHC package set |
+| `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
+| `ocaml` | opam and system build tools; compiler, Dune and editor tools are managed by the project's opam switch |
+| `gleam` | Gleam compiler and language server, Erlang/OTP and Node.js 24 |
+| `purescript` | PureScript compiler, Spago, Node.js 24 and esbuild |
+| `rescript` | Node.js 24 and pnpm; projects pin their ReScript compiler and editor tooling |
 
 ## Customize a project's rig
 
@@ -225,25 +212,17 @@ nix flake check
 ## Add a riglet
 
 1. Create `riglets/<name>/default.nix` and `riglets/<name>/docs/SKILL.md`.
-1. Define `config.riglets.<name>` in the module; the name must match the directory.
-1. Add a test rig to the root `rigup.toml`:
+2. Define `config.riglets.<name>` in the module; the name must match the directory.
+3. Add a test rig to the root `rigup.toml`:
 
-```toml
-[rigs.<name>.riglets]
-self = ["<name>"]
-```
+   ```toml
+   [rigs.<name>.riglets]
+   self = ["<name>"]
+   ```
 
-1. Add a project template under `templates/<name>/` if the riglet should have a starter project.
-
-1. Register the template under `templates` in the root `flake.nix`.
-
-1. Run `git add -A && nix flake check`.
-
-1. Add a project template under `templates/<name>/` if the riglet should have a starter project.
-
-1. Register the template under `templates` in the root `flake.nix`.
-
-1. Run `git add -A && nix flake check`.
+4. Add a project template under `templates/<name>/` if the riglet should have a starter project.
+5. Register the template under `templates` in the root `flake.nix`.
+6. Run `git add -A && nix flake check`.
 
 A minimal riglet module looks like:
 
@@ -271,8 +250,7 @@ To reuse another riglet, import it through the flake inputs, for example `import
 
 ## Gotchas
 
-- `git add -A` after creating any file. Untracked files are invisible to flakes.
-- Each rig exposes its riglet documentation under `docRoot`, one directory per riglet. Consumers can map those directories into their agent harness's skill discovery path. The `agents` rig composes the reusable Pi runtime, personal Pi preferences, and shared Obsidian skill. Language rigs compose the reusable runtime, personal Pi setup, shared skills, and their language-specific tools/docs. Projects select a language rig to receive the complete personal developer-agent environment; the host deployment materializes the personal Pi config and supplies secrets.
+- Run `git add -A` after adding files. Untracked files are invisible to Nix flakes.
 - `checkRiglets = true` and `checkRigs = true` in the root `flake.nix` enable flake checks that build individual riglets and composed rigs.
 - `pi` is the reusable harness; `pi-personal` is an opt-in personal configuration; `obsidian` exposes the official Obsidian skill collection as an opt-in riglet. The `ryan-agents` convenience rig composes all three for the maintainer only.
 - Language riglets never import agent or personal riglets. Each project chooses its composition explicitly in `rigup.toml`.
