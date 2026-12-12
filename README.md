@@ -110,14 +110,26 @@ The supplied directory must contain `model-router.json`. This keeps model select
 
 ## Launch the project agent
 
-From a project that declares its rig in `rigup.toml`, launch Pi through that rig's entrypoint. For example, if your project defines language-named rigs:
+The project templates start with language tooling only, so their default rig opens as a development shell:
 
-```bash
-rigup run .#haskell
-rigup run .#typescript
+```sh
+rigup shell .#default
 ```
 
-The Haskell and TypeScript templates in this repository name their project rig `default`, so launch those with `rigup run .#default`. Use `rigup shell .#default` when you want only the composed tool environment in a subshell rather than launching the agent.
+To launch Pi as well, explicitly add `pi` to the project's rig in `rigup.toml`. For example:
+
+```toml
+[rigs.default.riglets]
+my-riglets = ["typescript", "pi"]
+```
+
+Then launch the configured rig:
+
+```sh
+rigup run .#default
+```
+
+Add `pi-personal` or `obsidian` only if you want those additional personal settings or skills.
 
 ## Use a rig directly from GitHub
 
