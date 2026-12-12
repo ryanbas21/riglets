@@ -1,3 +1,4 @@
 .direnv/
 .rigup/
-_build/
+build/
+node_modules/
