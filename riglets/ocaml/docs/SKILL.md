@@ -1,19 +1,32 @@
 ______________________________________________________________________
 
-## name: ocaml description: Work on OCaml projects with opam and dune, using a per-project local switch.
+## name: ocaml description: Work on OCaml and Melange projects with opam, dune and Node.js, using a per-project local switch.
 
-# OCaml
+# OCaml and Melange
 
-The compiler, dune, `ocaml-lsp-server` and `ocamlformat` come from the project's opam switch (`_opam/`), not from this rig. The rig provides opam plus the system tools it needs to build packages.
+The OCaml compiler, Dune, `ocaml-lsp-server`, `ocamlformat` and Melange come from the project's opam switch (`_opam/`), not from this rig. The rig provides opam, system build tools and Node.js for running and tooling the generated JavaScript.
 
-## First-time setup in a project
+## First-time setup in an OCaml project
 
 - One-time per machine: `opam init`
 - Create the local switch from the project's opam file: `opam switch create . --deps-only --with-test`
-- Add dev tools: `opam install ocaml-lsp-server ocamlformat utop odoc`
+- Add development tools as needed: `opam install ocaml-lsp-server ocamlformat utop odoc`
 - Load the switch into the shell: `eval $(opam env)`
 
-## Everyday commands
+## Melange projects
+
+Melange is an OCaml-to-JavaScript compiler and belongs in the OCaml project's opam/Dune dependency graph; do not install a second global compiler from Nix. Follow the Melange version and Dune integration documented by the project, and pin them in its opam files.
+
+Typical workflow:
+
+- Add Melange to the project's opam dependencies and configure its Dune rules as described by the Melange documentation for the version in use.
+- Build generated JavaScript with `dune build`.
+- Run JavaScript tests or the generated application with the project's Node-based scripts (for example, `npm test` or `pnpm test` when those scripts are defined).
+- Keep JavaScript package dependencies and bundler configuration in the project; this rig supplies Node.js, not a global application toolchain.
+
+Do not assume every Melange project uses the same Dune stanza or JavaScript bundler. Inspect `dune`, `package.json` and the lockfile before changing build commands.
+
+## Everyday OCaml commands
 
 - Build: `dune build`; test: `dune test`; format: `dune fmt`; REPL: `utop`
 - If `.ocamlformat` pins a `version=`, install exactly that version of `ocamlformat` in the switch.

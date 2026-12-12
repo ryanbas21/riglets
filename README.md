@@ -19,6 +19,7 @@ templates/<name>/                     # project template per ecosystem
 | `typescript` | node 24, pnpm, tsc, typescript-language-server |
 | `ocaml` | opam + system build tools. Compiler, dune, LSP come from an opam switch. |
 | `gleam` | Gleam compiler and LSP, Erlang/OTP, Node.js 24 |
+| `ocaml` | opam + system build tools + Node.js. OCaml compiler, dune, LSP, ocamlformat and Melange come from the project's opam switch. |
 
 ## Setup (once per machine)
 
@@ -64,6 +65,7 @@ Create the rig first, then run the language's own init inside it:
 - **TypeScript:** `pnpm init`, then `pnpm install`
 - **OCaml:** `opam init` (once per machine), then `opam switch create . --deps-only --with-test`, then `opam install ocaml-lsp-server ocamlformat utop odoc`. Add `_opam/` and `_build/` to `.gitignore` (the template does).
 - **Gleam:** `gleam new my_app`, then `cd my_app && gleam deps download`. Use `gleam run`, `gleam test`, and `gleam format`; the rig includes Erlang/OTP for BEAM projects and Node.js for JavaScript projects.
+- **Melange:** start from the OCaml template (`#ocaml`); add and pin Melange in the project's opam dependencies and configure its Dune integration. Node.js is included in the OCaml rig for running the generated JavaScript. Follow the Melange docs matching the version pinned by the project.
 
 ## Customize a project's rig
 
