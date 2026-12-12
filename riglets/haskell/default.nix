@@ -8,7 +8,7 @@ in
 {
   options.haskell.packages = lib.mkOption {
     type = lib.types.listOf lib.types.str;
-    default = [ "bytestring" "text" "containers" "QuickCheck" "tasty" "tasty-hunit" "tasty-quickcheck" ];
+    default = [ ];
     description = "Haskell libraries available to ghc/ghci in the rig";
   };
 
