@@ -4,7 +4,7 @@ _:
   config.riglets.purescript = {
     tools = [
       pkgs.purescript
-      pkgs.haskellPackages.spago-legacy
+      pkgs.spago-legacy
       pkgs.nodejs_24
       pkgs.esbuild
     ];
