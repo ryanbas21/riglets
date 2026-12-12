@@ -2,3 +2,5 @@
 .rigup/
 _opam/
 _build/
+node_modules/
+dist/
