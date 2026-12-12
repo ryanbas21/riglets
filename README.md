@@ -17,7 +17,7 @@ templates/<name>/                     # project template per ecosystem
 | ------------ | ------------------------------------------------------------------------ |
 | `haskell` | ghc (with configurable libs), cabal, HLS, fourmolu, hlint, ghcid |
 | `typescript` | node 24, pnpm, tsc, typescript-language-server |
-| `ocaml` | opam + system build tools. Compiler, dune, LSP come from an opam switch. |
+| `ocaml` | opam + system build tools + Node.js. OCaml compiler, dune, LSP, ocamlformat and Melange come from the project's opam switch. |
 
 ## Setup (once per machine)
 
@@ -62,6 +62,7 @@ Create the rig first, then run the language's own init inside it:
 - **Haskell:** `cabal init --interactive`
 - **TypeScript:** `pnpm init`, then `pnpm install`
 - **OCaml:** `opam init` (once per machine), then `opam switch create . --deps-only --with-test`, then `opam install ocaml-lsp-server ocamlformat utop odoc`. Add `_opam/` and `_build/` to `.gitignore` (the template does).
+- **Melange:** start from the OCaml template (`#ocaml`); add and pin Melange in the project's opam dependencies and configure its Dune integration. Node.js is included in the OCaml rig for running the generated JavaScript. Follow the Melange docs matching the version pinned by the project.
 
 ## Customize a project's rig
 
