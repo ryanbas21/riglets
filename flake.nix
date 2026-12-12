@@ -24,7 +24,7 @@
     # Keep the repository root: this is a non-flake input, so the consumer
     # addresses the config/model-router path explicitly.
     model-router = {
-      url = "github:ryanbas21/riglets/feat/agent-riglets";
+      url = "path:./config/model-router";
       flake = false;
     };
     # Official Obsidian agent skills, exposed by the obsidian riglet.
