@@ -1,34 +1,27 @@
+_:
+{ pkgs, ... }:
 {
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.05";
-    flake-utils.url = "github:numtide/flake-utils";
-    easy-purescript-nix.url = "github:justinwoo/easy-purescript-nix";
-  };
+  config.riglets.purescript = {
+    tools = [
+      pkgs.purescript
+      pkgs.spago-legacy
+      pkgs.nodejs_24
+      pkgs.esbuild
+    ];
 
-  outputs = { nixpkgs, flake-utils, easy-purescript-nix, ... }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        easy-ps = easy-purescript-nix.packages.${system};
-      in
-      {
-        devShells = {
-          default = pkgs.mkShell {
-            name = "purescript-custom-shell";
-            buildInputs = [
-              easy-ps.purs-0_15_8
-              easy-ps.spago
-              easy-ps.purescript-language-server
-              easy-ps.purs-tidy
-              pkgs.nodejs-24_x
-              pkgs.esbuild
-            ];
-            shellHook = ''
-              source <(spago --bash-completion-script `which spago`)
-              source <(node --completion-bash)
-            '';
-          };
-        };
-      }
-    );
+    meta = {
+      description = "PureScript compiler, Spago, Node.js and esbuild, plus conventions for PureScript development";
+      intent = "cookbook";
+      status = "experimental";
+      version = "0.2.0";
+      whenToUse = [
+        "Building, testing or formatting a PureScript project"
+        "Managing PureScript dependencies with Spago"
+        "Compiling PureScript applications that target JavaScript"
+      ];
+      keywords = [ "purescript" "purs" "spago" "javascript" "node" ];
+    };
+
+    docs = ./docs;
+  };
 }

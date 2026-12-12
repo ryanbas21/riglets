@@ -17,7 +17,12 @@
     let
       systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
-      rigupOutputs = rigup { inherit inputs; projectUri = "ryanbas21/riglets"; };
+      # Build every riglet's docs, tools, config and manifest as flake checks.
+      rigupOutputs = rigup {
+        inherit inputs;
+        projectUri = "ryanbas21/riglets";
+        checkRiglets = true;
+      };
     in
     nixpkgs.lib.recursiveUpdate rigupOutputs {
       templates = {
