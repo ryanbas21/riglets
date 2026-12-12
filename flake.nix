@@ -33,6 +33,10 @@
           path = ./templates/ocaml;
           description = "OCaml project with a rigup rig";
         };
+        gleam = {
+          path = ./templates/gleam;
+          description = "Gleam project with a rigup rig";
+        };
         purescript = {
           path = ./templates/purescript;
           description = "purescript project with a rigup rig";
