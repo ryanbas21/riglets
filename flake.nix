@@ -20,13 +20,6 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Default model-routing policy. Consumers can override this input.
-    # Keep the repository root: this is a non-flake input, so the consumer
-    # addresses the config/model-router path explicitly.
-    model-router = {
-      url = "path:./config/model-router";
-      flake = false;
-    };
     # Official Obsidian agent skills, exposed by the obsidian riglet.
     obsidian-skills = {
       url = "github:obsidianmd/obsidian-skills";
