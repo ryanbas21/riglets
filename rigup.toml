@@ -1,0 +1,6 @@
+[rigs.haskell.riglets]
+self = ["haskell"]
+[rigs.ocaml.riglets]
+self = ["ocaml"]
+[rigs.typescript.riglets]
+self = ["typescript"]

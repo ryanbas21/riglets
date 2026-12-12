@@ -1,0 +1,4 @@
+.direnv/
+.rigup/
+node_modules/
+dist/

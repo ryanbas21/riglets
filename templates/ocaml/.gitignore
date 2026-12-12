@@ -1,0 +1,4 @@
+.direnv/
+.rigup/
+_opam/
+_build/
