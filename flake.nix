@@ -11,53 +11,56 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    rigup.url = "github:YPares/rigup.nix";
+    rigup = {
+      url = "github:YPares/rigup.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.llm-agents.follows = "llm-agents";
+    };
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Default model-routing policy. Consumers can override this input.
+    model-router = {
+      url = "github:ryanbas21/riglets/feat/agent-riglets?dir=config/model-router";
+      flake = false;
+    };
+    # Official Obsidian agent skills, exposed by the obsidian riglet.
+    obsidian-skills = {
+      url = "github:obsidianmd/obsidian-skills";
+      flake = false;
+    };
+    # Personal Pi skills currently maintained with the dotfiles.
+    personal-dotfiles = {
+      url = "github:ryanbas21/dotfiles";
+      flake = false;
+    };
   };
+
   outputs = { nixpkgs, rigup, ... }@inputs:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
-      # Build every riglet's docs, tools, config and manifest as flake checks.
       rigupOutputs = rigup {
         inherit inputs;
         projectUri = "ryanbas21/riglets";
         checkRiglets = true;
+        checkRigs = true;
       };
     in
     nixpkgs.lib.recursiveUpdate rigupOutputs {
       templates = {
-        haskell = {
-          path = ./templates/haskell;
-          description = "Haskell project with a rigup rig";
-        };
-        typescript = {
-          path = ./templates/typescript;
-          description = "TypeScript project with a rigup rig";
-        };
-        ocaml = {
-          path = ./templates/ocaml;
-          description = "OCaml project with a rigup rig";
-        };
-        gleam = {
-          path = ./templates/gleam;
-          description = "Gleam project with a rigup rig";
-        };
-        purescript = {
-          path = ./templates/purescript;
-          description = "purescript project with a rigup rig";
-        };
-        rescript = {
-          path = ./templates/rescript;
-          description = "ReScript project with a rigup rig";
-        };
+        haskell = { path = ./templates/haskell; description = "Haskell project with a rigup rig"; };
+        typescript = { path = ./templates/typescript; description = "TypeScript project with a rigup rig"; };
+        ocaml = { path = ./templates/ocaml; description = "OCaml project with a rigup rig"; };
+        gleam = { path = ./templates/gleam; description = "Gleam project with a rigup rig"; };
+        purescript = { path = ./templates/purescript; description = "purescript project with a rigup rig"; };
+        rescript = { path = ./templates/rescript; description = "ReScript project with a rigup rig"; };
       };
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = with pkgs; [
-            # Add the toolchains you use across the riglets/templates, e.g.:
-            # ghc cabal-install nodejs ocaml purescript
-          ];
+          packages = with pkgs; [ ];
         };
       });
     };

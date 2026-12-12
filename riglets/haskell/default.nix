@@ -1,4 +1,4 @@
-_:
+self:
 { config, pkgs, lib, ... }:
 let
   cfg = config.haskell;
@@ -13,27 +13,15 @@ in
   };
 
   config.riglets.haskell = {
-    tools = [
-      ghc
-      hp.cabal-install
-      hp.haskell-language-server
-      hp.fourmolu
-      hp.hlint
-      hp.ghcid
-    ];
-
+    tools = [ ghc hp.cabal-install hp.haskell-language-server hp.fourmolu hp.hlint hp.ghcid ];
     meta = {
       description = "GHC, cabal, HLS, fourmolu, hlint and ghcid, plus conventions for Haskell work";
       intent = "cookbook";
       status = "experimental";
       version = "0.1.0";
-      whenToUse = [
-        "Building, testing, formatting or linting a Haskell project"
-        "Writing or reviewing Haskell code"
-      ];
+      whenToUse = [ "Building, testing, formatting or linting a Haskell project" "Writing or reviewing Haskell code" ];
       keywords = [ "haskell" "ghc" "cabal" "hls" ];
     };
-
     docs = ./docs;
   };
 }

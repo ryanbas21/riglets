@@ -1,0 +1,47 @@
+{
+  "npmCommand": [
+    "bun"
+  ],
+  "packages": [
+    "npm:pi-resource-center",
+    "npm:pi-cache-optimizer",
+    "npm:pi-codex-search",
+    "npm:context-mode",
+    "npm:@plannotator/pi-extension",
+    "npm:pi-studio",
+    "npm:pi-schedule-prompt",
+    "npm:@ifi/oh-pi-themes",
+    "npm:pi-fzf",
+    "npm:@ayulab/oh-my-pi",
+    "git:github.com/gotgenes/pi-packages",
+    "npm:@yeliu84/pi-model-router",
+    {
+      "source": "npm:@ryan_nookpi/pi-extension-headroom",
+      "url": "127.0.0.1:6767"
+    },
+    "npm:@davehardy20/pi-lsp-tools",
+    "npm:@slix/obsidian-notes",
+    {
+      "source": "git:github.com/tmustier/pi-extensions",
+      "extensions": [
+        "pi-ralph-wiggum/index.ts"
+      ],
+      "skills": [
+        "pi-ralph-wiggum/SKILL.md"
+      ]
+    },
+    "npm:pi-rtk-optimizer",
+    "npm:pi-image-tools",
+    "npm:pi-web-access",
+    "npm:@quintinshaw/pi-dynamic-workflows",
+    "npm:pi-powerline-footer",
+    "npm:pi-subagents",
+    "npm:pi-mcp-adapter"
+  ],
+  "enableInstallTelemetry": false,
+  "theme": "catppuccin-mocha",
+  "defaultProvider": "router",
+  "defaultModel": "auto",
+  "defaultThinkingLevel": "high",
+  "hideThinkingBlock": true
+}
