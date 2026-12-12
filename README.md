@@ -18,6 +18,7 @@ templates/<name>/                     # project template per ecosystem
 | `haskell` | ghc (with configurable libs), cabal, HLS, fourmolu, hlint, ghcid |
 | `typescript` | node 24, pnpm, tsc, typescript-language-server |
 | `ocaml` | opam + system build tools. Compiler, dune, LSP come from an opam switch. |
+| `gleam` | Gleam compiler and LSP, Erlang/OTP, Node.js 24 |
 
 ## Setup (once per machine)
 
@@ -50,7 +51,7 @@ nix flake check
 ```
 mkdir myproj && cd myproj
 git init
-nix flake init -t github:ryanbas21/riglets#typescript    # or #haskell, #ocaml
+nix flake init -t github:ryanbas21/riglets#typescript    # or #haskell, #ocaml, #gleam
 git add -A
 direnv allow
 ```
@@ -62,6 +63,7 @@ Create the rig first, then run the language's own init inside it:
 - **Haskell:** `cabal init --interactive`
 - **TypeScript:** `pnpm init`, then `pnpm install`
 - **OCaml:** `opam init` (once per machine), then `opam switch create . --deps-only --with-test`, then `opam install ocaml-lsp-server ocamlformat utop odoc`. Add `_opam/` and `_build/` to `.gitignore` (the template does).
+- **Gleam:** `gleam new my_app`, then `cd my_app && gleam deps download`. Use `gleam run`, `gleam test`, and `gleam format`; the rig includes Erlang/OTP for BEAM projects and Node.js for JavaScript projects.
 
 ## Customize a project's rig
 
