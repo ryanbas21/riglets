@@ -271,21 +271,11 @@
     "root": {
       "inputs": {
         "llm-agents": "llm-agents",
+        "model-router": "model-router",
         "nixpkgs": "nixpkgs",
-<<<<<<< HEAD
+        "obsidian-skills": "obsidian-skills",
         "personal-dotfiles": "personal-dotfiles",
         "rigup": "rigup"
-=======
-        "rigup": "rigup",
-        "personal-dotfiles": "personal-dotfiles",
-<<<<<<< HEAD
-        "llm-agents": "llm-agents"
->>>>>>> 5fd108a (Lock root llm-agents input)
-=======
-        "llm-agents": "llm-agents",
-        "model-router": "model-router",
-        "obsidian-skills": "obsidian-skills"
->>>>>>> 7020e95 (Lock model router and Obsidian skill inputs)
       }
     },
     "systems": {
