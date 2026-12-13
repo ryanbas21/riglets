@@ -65,6 +65,72 @@ rigup build              # build the rig's home directory of symlinks
 
 To leave the shell, type `exit`.
 
+**Platform note:** the rigup Pi entrypoint is available on Linux only because the current `llm-agents.nix` package is Linux-only. The riglets flake still exports the language environments on Darwin; those rigs provide their tools and docs but do not expose a Pi launch entrypoint there.
+
+## Choose your agent composition
+
+Language templates are deliberately agent-neutral: a Haskell project starts with Haskell tooling, and a TypeScript project starts with TypeScript tooling. Neither selects Pi, personal settings, or Obsidian on your behalf.
+
+Add only the capabilities you want to the project's `rigup.toml`. For example, to use the shared Pi harness with Haskell:
+
+```toml
+[rigs.default.riglets]
+my-riglets = ["haskell", "pi"]
+rigup = ["git-setup", "code-search", "lsp-servers"]
+```
+
+To opt into the personal Pi setup and Obsidian skills as well:
+
+```toml
+[rigs.default.riglets]
+my-riglets = ["haskell", "pi", "pi-personal", "obsidian"]
+rigup = ["git-setup", "code-search", "lsp-servers"]
+```
+
+You can instead select another harness, omit an agent harness entirely, or add only a reusable skill. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
+
+### Override the personal model router
+
+The `pi-personal` riglet uses the `model-router` flake input. Riglets ships a working default at `config/model-router/model-router.json`, so no override is required. A consuming flake can provide its own directory and make Riglets follow it:
+
+```nix
+inputs = {
+  model-router = {
+    url = "path:./config/model-router";
+    flake = false;
+  };
+  riglets = {
+    url = "github:ryanbas21/riglets";
+    inputs.model-router.follows = "model-router";
+  };
+};
+```
+
+The supplied directory must contain `model-router.json`. This keeps model selection and routing policy outside the Riglets repository while preserving an out-of-the-box default.
+
+## Launch the project agent
+
+The project templates start with language tooling only, so their default rig opens as a development shell:
+
+```sh
+rigup shell .#default
+```
+
+To launch Pi as well, explicitly add `pi` to the project's rig in `rigup.toml`. For example:
+
+```toml
+[rigs.default.riglets]
+my-riglets = ["typescript", "pi"]
+```
+
+Then launch the configured rig:
+
+```sh
+rigup run .#default
+```
+
+Add `pi-personal` or `obsidian` only if you want those additional personal settings or skills.
+
 ## Use a rig directly from GitHub
 
 You can inspect or enter one of this repository's exported rigs without creating a project or cloning the repository:
@@ -95,6 +161,9 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 
 | Riglet | Tools / purpose |
 | --- | --- |
+| `pi` | Rigup's Pi entrypoint and Bun runtime |
+| `pi-personal` | Personal Pi settings, extensions, model-router input, Herdr config, utilities and personal skills |
+| `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
 | `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; optional GHC package set |
 | `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
 | `ocaml` | opam and system build tools; compiler, Dune and editor tools are managed by the project's opam switch |
@@ -194,5 +263,7 @@ To reuse another riglet, import it through the flake inputs, for example `import
 ## Gotchas
 
 - Run `git add -A` after adding files. Untracked files are invisible to Nix flakes.
-- `checkRiglets = true` and `checkRigs = true` in the root `flake.nix` enable flake checks that build riglets and rigs. This repository currently enables `checkRiglets`.
-- Skills included in a rig are project-scoped. Global skills for pi are managed separately in your NixOS configuration.
+- `checkRiglets = true` and `checkRigs = true` in the root `flake.nix` enable flake checks that build individual riglets and composed rigs.
+- `pi` is the reusable harness; `pi-personal` is an opt-in personal configuration; `obsidian` exposes the official Obsidian skill collection as an opt-in riglet. The `ryan-agents` convenience rig composes all three for the maintainer only.
+- Language riglets never import agent or personal riglets. Each project chooses its composition explicitly in `rigup.toml`.
+- Each rig exposes its riglet documentation under `docRoot`, one directory per riglet. Harness integrations can map those directories into their skill discovery path.
