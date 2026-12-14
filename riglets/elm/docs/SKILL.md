@@ -9,7 +9,7 @@ The rig provides the Elm compiler, elm-format and elm-language-server. Elm appli
 
 ## Project workflow
 
-- Initialize a new application with `elm init` (or use the checked-in starter `elm.json`).
+- Initialize a new application with `elm init`; it creates `elm.json` and the `src/` directory.
 - Download and verify dependencies with `elm make src/Main.elm`.
 - Build an optimized application with `elm make src/Main.elm --optimize`.
 - Run the Elm test suite with the project's test tooling; add `elm-explorations/test` when tests are needed.
