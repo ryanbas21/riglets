@@ -53,7 +53,7 @@ enable = false
 enable = false
 ```
 
-Keeping the riglet in the composition makes the available shell-tool defaults explicit and lets you re-enable a tool with a one-line change.
+Keeping the riglet in the composition makes the available shell-tool defaults explicit and lets you re-enable a tool with a one-line change. An option disables only this riglet's contribution: if another riglet also requires a package, that dependency remains. In particular, the existing `git-fzf` riglet depends on fzf, so fzf remains installed whenever `git-fzf` is in the same rig.
 
 ## Shell integration
 
@@ -80,4 +80,4 @@ These snippets are intentionally not written into a user's global dotfiles. The 
 
 - `bat` is provided as `bat`; the rig does not globally alias `cat` to `bat`.
 - `zoxide` is the package behind the familiar `z` command. The `z` function is supplied by shell initialization.
-- `fzf` is independent from the existing `git-fzf` riglet. Use `git-fzf` when you also want the Git-specific pickers and key chord bindings.
+- `fzf` is independent from the existing `git-fzf` riglet. Use `git-fzf` when you also want the Git-specific pickers and key chord bindings. Because `git-fzf` requires fzf, disabling `shell.fzf.enable` does not remove fzf from a rig that still includes `git-fzf`.
