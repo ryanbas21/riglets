@@ -1,3 +1,8 @@
+---
+name: shell
+description: Use zoxide, bat, and fzf for interactive shell navigation, file viewing, and fuzzy selection.
+---
+
 # Shell tools
 
 This riglet provides a small, configurable set of interactive shell utilities:
