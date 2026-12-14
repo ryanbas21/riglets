@@ -20,6 +20,14 @@
       base = rigup { inherit inputs; projectUri = "your-org/your-project"; };
     in
     nixpkgs.lib.recursiveUpdate base {
-      devShells = nixpkgs.lib.mapAttrs (_: rigs: { default = rigs.default.shell; }) base.rigs;
+      devShells = nixpkgs.lib.mapAttrs (_: rigs: {
+        default = rigs.default.shell.overrideAttrs (old: {
+          shellHook = (old.shellHook or "") + ''
+            if [ -f "$PWD/scripts/riglets-init" ]; then
+              source "$PWD/scripts/riglets-init"
+            fi
+          '';
+        });
+      }) base.rigs;
     };
 }
