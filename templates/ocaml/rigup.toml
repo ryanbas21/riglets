@@ -1,2 +1,2 @@
 [rigs.default.riglets]
-my-riglets = ["ocaml"]
+my-riglets = ["ocaml", "shell"]
