@@ -90,7 +90,13 @@ rigup = ["git-setup", "code-search", "lsp-servers"]
 
 You can instead select another harness, omit an agent harness entirely, or add only a reusable skill. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
 
-### Override the personal model router
+### Shell tools
+
+The project templates also include the composable `shell` riglet by default. It provides `zoxide` (the `z` command), `bat`, and `fzf`; each tool can be disabled independently in `rigup.toml`. You can keep all three, opt out of just one, or disable the whole set.
+
+See the **[Shell riglet README](riglets/shell/README.md)** for the complete opt-in/opt-out guide and shell integration details.
+
+## Override the personal model router
 
 The `pi-personal` riglet uses the `model-router` flake input. Riglets ships a working default at `config/model-router/model-router.json`, so no override is required. A consuming flake can provide its own directory and make Riglets follow it:
 
@@ -111,7 +117,7 @@ The supplied directory must contain `model-router.json`. This keeps model select
 
 ## Launch the project agent
 
-The project templates start with language tooling only, so their default rig opens as a development shell:
+The project templates start with language tooling and the shared shell utilities, but no agent harness, so their default rig opens as a development shell:
 
 ```sh
 rigup shell .#default
@@ -171,6 +177,7 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | --- | --- |
 | `pi` | Rigup's Pi entrypoint and Bun runtime |
 | `pi-personal` | Personal Pi settings, extensions, model-router input, Herdr config, utilities and personal skills |
+| `shell` | Composable interactive shell tools: zoxide, bat and fzf (each independently configurable) |
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
 | `git-setup` | Git setup that inherits the host user's Git configuration |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |

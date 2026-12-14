@@ -1,2 +1,2 @@
 [rigs.default.riglets]
-my-riglets = ["gleam"]
+my-riglets = ["gleam", "shell"]
