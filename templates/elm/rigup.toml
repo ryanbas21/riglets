@@ -1,0 +1,3 @@
+[rigs.default.riglets]
+my-riglets = ["elm", "git-setup", "git-fzf"]
+rigup = ["code-search", "lsp-servers"]
