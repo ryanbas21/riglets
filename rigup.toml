@@ -8,6 +8,10 @@ self = ["pi", "pi-personal", "obsidian", "git-fzf"]
 self = ["haskell", "git-setup", "git-fzf"]
 rigup = ["code-search", "lsp-servers"]
 
+[rigs.purescript.riglets]
+self = ["purescript", "git-setup", "git-fzf"]
+rigup = ["code-search", "lsp-servers"]
+
 [rigs.ocaml.riglets]
 self = ["ocaml", "git-setup", "git-fzf"]
 rigup = ["code-search", "lsp-servers"]
