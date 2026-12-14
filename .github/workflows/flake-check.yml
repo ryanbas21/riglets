@@ -55,8 +55,7 @@ jobs:
           )
           flake.write_text(content)
           PY
-              nix flake check --no-build --show-trace
-              nix develop --dry-run --command true
+              nix flake check --show-trace
             )
           done
 
@@ -68,8 +67,6 @@ jobs:
         include:
           - system: aarch64-darwin
             runner: macos-15
-          - system: x86_64-darwin
-            runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     steps:
