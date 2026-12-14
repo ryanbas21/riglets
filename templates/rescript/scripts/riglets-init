@@ -19,5 +19,6 @@ EOF
 fi
 if [ ! -x node_modules/.bin/rescript ]; then
   echo "Riglets: installing the project-local ReScript compiler and runtime..."
-  pnpm add -D rescript @rescript/runtime
+  pnpm add -D rescript
+  pnpm add @rescript/runtime
 fi
