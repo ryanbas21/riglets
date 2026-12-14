@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Create the local package manifest once; dependencies remain project-owned.
+set -e
+if [ ! -f package.json ]; then
+  echo "Riglets: initializing the pnpm project..."
+  pnpm init --yes
+fi
