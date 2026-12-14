@@ -117,7 +117,7 @@ The supplied directory must contain `model-router.json`. This keeps model select
 
 ## Launch the project agent
 
-The project templates start with language tooling only, so their default rig opens as a development shell:
+The project templates start with language tooling and the shared shell utilities, but no agent harness, so their default rig opens as a development shell:
 
 ```sh
 rigup shell .#default
