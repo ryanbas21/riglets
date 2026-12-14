@@ -48,7 +48,7 @@ in
         In Bash or Zsh, source the provided script from your shell startup file:
 
         ```sh
-        source "${XDG_CONFIG_HOME:-$HOME/.config}/fzf-git/fzf-git.sh"
+        source "''${XDG_CONFIG_HOME:-$HOME/.config}/fzf-git/fzf-git.sh"
         ```
 
         The key chord is `Ctrl+G`, followed by another key. In particular,
