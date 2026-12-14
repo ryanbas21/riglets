@@ -12,7 +12,6 @@ concurrency:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   changes:
@@ -74,8 +73,6 @@ jobs:
           install_url: https://releases.nixos.org/nix/nix-2.34.8/install
           extra_nix_config: |
             accept-flake-config = true
-      - name: Set up Nix build cache
-        uses: DeterminateSystems/magic-nix-cache-action@7a757cab7ee1211f45fdf169aa82f04b7296e697 # main
       - name: Resolve flake inputs
         run: nix flake lock
       - name: Check template initializer shell syntax
@@ -114,8 +111,9 @@ jobs:
           done
 
   check-darwin:
+    # Keep macOS coverage on main without making every PR wait for a second runner.
+    if: github.event_name == 'push' && needs.changes.outputs.run_full_ci == 'true'
     needs: changes
-    if: needs.changes.outputs.run_full_ci == 'true'
     name: Check ${{ matrix.system }}
     strategy:
       fail-fast: false
