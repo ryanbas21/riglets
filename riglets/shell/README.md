@@ -1,0 +1,83 @@
+# Shell riglet
+
+The `shell` riglet adds a small set of useful interactive command-line tools to a rig. It is designed as a **composable baseline**, not as an indivisible shell setup.
+
+| Tool | What it adds | Default |
+| --- | --- | --- |
+| `zoxide` | Smarter directory navigation (`z`, `zi`) | Enabled |
+| `bat` | Syntax-highlighted file viewing | Enabled |
+| `fzf` | General-purpose fuzzy finder | Enabled |
+
+Each tool is controlled independently through the rig's configuration. This means a project can use the standard shell setup, remove only the tools it does not want, or build a very small shell environment.
+
+## Add it to a rig
+
+Add `shell` to the list of Riglets from this repository in your project's `rigup.toml`:
+
+```toml
+[rigs.default.riglets]
+my-riglets = ["typescript", "shell"]
+```
+
+Replace `typescript` with the language or other riglets your project uses. The repository's project templates include `shell` by default.
+
+## Opt out of individual tools
+
+All tools are enabled by default. Disable only the ones you do not want:
+
+```toml
+[rigs.default.config.shell.zoxide]
+enable = false
+
+[rigs.default.config.shell.bat]
+enable = false
+```
+
+This example keeps fzf while removing zoxide and bat. To disable fzf as well:
+
+```toml
+[rigs.default.config.shell.fzf]
+enable = false
+```
+
+You can also disable all three without removing the riglet:
+
+```toml
+[rigs.default.config.shell.zoxide]
+enable = false
+
+[rigs.default.config.shell.bat]
+enable = false
+
+[rigs.default.config.shell.fzf]
+enable = false
+```
+
+Keeping the riglet in the composition makes the available shell-tool defaults explicit and lets you re-enable a tool with a one-line change.
+
+## Shell integration
+
+The rig provides Fish integration in its rig-local XDG configuration:
+
+- zoxide initializes the `z` and `zi` functions.
+- fzf enables its Fish key bindings and completion.
+
+For Bash or Zsh, add the following to the relevant **interactive** startup file:
+
+```sh
+# Bash
+eval "$(zoxide init bash)"
+source <(fzf --bash)
+
+# Zsh
+eval "$(zoxide init zsh)"
+source <(fzf --zsh)
+```
+
+These snippets are intentionally not written into a user's global dotfiles. The rig provides reproducible packages and Fish integration without taking ownership of the host's shell startup files.
+
+## Notes
+
+- `bat` is provided as `bat`; the rig does not globally alias `cat` to `bat`.
+- `zoxide` is the package behind the familiar `z` command. The `z` function is supplied by shell initialization.
+- `fzf` is independent from the existing `git-fzf` riglet. Use `git-fzf` when you also want the Git-specific pickers and key chord bindings.
