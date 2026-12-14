@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for template in haskell typescript ocaml gleam purescript rescript; do
+          for template in haskell typescript ocaml gleam purescript rescript elm; do
             project="$(mktemp -d)"
             echo "Checking template: ${template}"
             (
