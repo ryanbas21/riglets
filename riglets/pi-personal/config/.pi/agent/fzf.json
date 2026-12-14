@@ -11,9 +11,8 @@
       "multiSelect": true,
       "shortcut": "ctrl+;",
       "action": {
-        "type": "bash",
-        "template": "printf '%s\\n' '{{selected}}' | xargs -I{} git diff -- \"{}\"" ,
-        "output": "editor"
+        "type": "editor",
+        "template": "Please inspect the Git diff for these selected paths:\n{{selected}}"
       }
     },
     "branch": {
