@@ -26,10 +26,6 @@ jobs:
           install_url: https://releases.nixos.org/nix/nix-2.34.8/install
           extra_nix_config: |
             accept-flake-config = true
-      - name: Verify runner architecture
-        run: |
-          actual="$(nix eval --raw --impure --expr builtins.currentSystem)"
-          test "$actual" = "${{ matrix.system }}"
       - name: Set up Nix build cache
         uses: DeterminateSystems/magic-nix-cache-action@7a757cab7ee1211f45fdf169aa82f04b7296e697 # main
       - name: Resolve flake inputs
@@ -84,6 +80,10 @@ jobs:
           install_url: https://releases.nixos.org/nix/nix-2.34.8/install
           extra_nix_config: |
             accept-flake-config = true
+      - name: Verify runner architecture
+        run: |
+          actual="$(nix eval --raw --impure --expr builtins.currentSystem)"
+          test "$actual" = "${{ matrix.system }}"
       - name: Set up Nix build cache
         uses: DeterminateSystems/magic-nix-cache-action@7a757cab7ee1211f45fdf169aa82f04b7296e697 # main
       - name: Resolve flake inputs
