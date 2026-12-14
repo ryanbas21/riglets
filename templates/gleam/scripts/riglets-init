@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Generate a fresh Gleam project in a temporary directory, then copy only
+# missing files into this project so existing work is never overwritten.
+set -e
+if [ ! -f gleam.toml ]; then
+  name="$(basename "$PWD" | tr -cs '[:alnum:]_' '_')"
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  (cd "$tmp" && gleam new "$name")
+  cp -Rn "$tmp/$name/." .
+  echo "Riglets: initialized the Gleam project."
+fi
