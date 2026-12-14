@@ -1,2 +1,2 @@
 [rigs.default.riglets]
-my-riglets = ["purescript"]
+my-riglets = ["purescript", "shell"]
