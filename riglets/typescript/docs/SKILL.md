@@ -4,7 +4,7 @@ ______________________________________________________________________
 
 # TypeScript
 
-- Install: `pnpm install` (use `--frozen-lockfile` in CI-like runs)
+- On first shell entry, the template runs `pnpm init --yes` if `package.json` is absent. Dependencies remain project-owned; install them with `pnpm install`.
 - Type-check with the project's own TypeScript: `pnpm exec tsc --noEmit`
 - Run scripts via `pnpm run <script>`; in a workspace, `pnpm -r run <script>`
 - The `typescript` on PATH is only a fallback. Projects pin their own version as a devDependency, so prefer `pnpm exec`.

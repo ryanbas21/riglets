@@ -8,8 +8,8 @@ ReScript is a typed language that compiles to JavaScript. This rig provides Node
 
 ## Project workflow
 
-- Add the compiler to the project: `pnpm add -D rescript`.
-- Follow the initializer and configuration format documented for the installed ReScript version. ReScript configuration and CLI conventions can vary between major versions.
+- On first shell entry, the template creates `package.json` and `rescript.json` if absent, then installs the project-local ReScript compiler and runtime.
+- Follow the configuration format documented for the installed ReScript version. ReScript CLI conventions can vary between major versions.
 - Install dependencies with `pnpm install`.
 - Build with the project's local compiler: `pnpm exec rescript build`.
 - For continuous development, use `pnpm exec rescript build -w` where supported by the pinned compiler version.

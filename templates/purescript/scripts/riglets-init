@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Spago owns the project manifest and starter source files.
+set -e
+if [ ! -f spago.yaml ] && [ ! -f spago.dhall ]; then
+  echo "Riglets: initializing the Spago project..."
+  spago init
+fi

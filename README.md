@@ -36,8 +36,9 @@ Replace `typescript` with one of the available templates:
 - `gleam`
 - `purescript`
 - `rescript`
+- `elm`
 
-The template provides the Nix flake and rigup configuration. Initialize the language project and its dependencies using that language's own tooling (examples below).
+The template provides the Nix flake and rigup configuration. The first development-shell entry initializes missing language project metadata automatically.
 
 If the template includes an `.envrc` and you use direnv, run:
 
@@ -144,16 +145,23 @@ rigup build "github:ryanbas21/riglets#typescript"
 
 This **uses an existing rig**; it does not scaffold a project. To create a new project, use the template workflow above.
 
-## Initialize the language project
+## Automatic project initialization
 
-After creating the project from its template, initialize the language-specific project in that directory. The template supplies the environment; the language's package manager owns project dependencies.
+Every language template initializes missing project state when you first enter its development shell with `nix develop` (or the equivalent Rigup shell). Existing manifests and source files are left untouched, and initialization is skipped on subsequent entries.
 
-- **Haskell:** run `cabal init --interactive`. Add project dependencies to the `.cabal` file or `cabal.project`.
-- **TypeScript:** run `pnpm init`, then add dependencies with `pnpm add` (and development dependencies with `pnpm add -D`).
-- **OCaml:** initialize opam once with `opam init`, then create a local switch with `opam switch create . --deps-only --with-test`. Install project tools as needed, for example `opam install ocaml-lsp-server ocamlformat utop odoc`. The template's `.gitignore` excludes `_opam/` and `_build/`.
-- **Gleam:** run `gleam new my_app` in a suitable subdirectory (or initialize the current directory using the Gleam CLI's supported workflow), then run `gleam deps download`. Use `gleam run`, `gleam test`, and `gleam format`. The rig includes Erlang/OTP for BEAM targets and Node.js for JavaScript targets.
-- **PureScript:** use Spago to initialize the project and manage dependencies; see the [Spago documentation](https://github.com/purescript/spago).
-- **ReScript:** add the compiler to the project with `pnpm add -D rescript`, then follow the initializer and configuration instructions for that installed version. Build with `pnpm exec rescript build`.
+| Template | First-entry behavior |
+| --- | --- |
+| Haskell | Runs non-interactive `cabal init` when no Cabal package exists. |
+| TypeScript | Runs `pnpm init --yes` when `package.json` is absent. |
+| OCaml | Initializes the opam root without shell-profile edits, then creates a project-local `_opam` switch using the Nix-provided system compiler. |
+| Gleam | Generates a starter project in a temporary directory and copies only files missing from the project. |
+| PureScript | Runs `spago init` when no Spago manifest exists. |
+| ReScript | Creates `package.json` and `rescript.json` when missing, then installs the local ReScript compiler and runtime. |
+| Elm | Runs `elm init` and accepts the standard manifest prompt when `elm.json` is absent. |
+
+First-time setup may contact package registries (notably opam, Spago and ReScript). It does not edit shell startup files. Inspect each template's `scripts/riglets-init` to see exactly what its shell hook does.
+
+After initialization, add project dependencies and build/test with the language's normal commands: `cabal build`, `pnpm add`, `opam install`, `gleam deps download`, `spago install`, or `elm make`. Elm dependencies can be added to `elm.json` with `elm install <author/package>`.
 
 For Melange, start from the OCaml template, add and pin Melange in the project's opam dependencies, and configure its Dune integration. Node.js is included in the OCaml rig for running generated JavaScript. Follow the Melange documentation for the version pinned by your project.
 
@@ -170,6 +178,7 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | `gleam` | Gleam compiler and language server, Erlang/OTP and Node.js 24 |
 | `purescript` | PureScript compiler, Spago, Node.js 24 and esbuild |
 | `rescript` | Node.js 24 and pnpm; projects pin their ReScript compiler and editor tooling |
+| `elm` | Elm compiler, elm-format and elm-language-server |
 
 ## Customize a project's rig
 

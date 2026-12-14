@@ -2,7 +2,7 @@ self:
 { pkgs, lib, ... }:
 {
   config.riglets.ocaml = {
-    tools = [ pkgs.opam pkgs.gnumake pkgs.gcc pkgs.git pkgs.curl pkgs.unzip pkgs.bzip2 pkgs.gnupatch pkgs.rsync pkgs.m4 pkgs.pkg-config pkgs.nodejs_24 ]
+    tools = [ pkgs.opam pkgs.ocaml pkgs.gnumake pkgs.gcc pkgs.git pkgs.curl pkgs.unzip pkgs.bzip2 pkgs.gnupatch pkgs.rsync pkgs.m4 pkgs.pkg-config pkgs.nodejs_24 ]
       ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.bubblewrap;
     meta = {
       description = "opam, OCaml and Melange conventions, with project-local compiler and build tools";

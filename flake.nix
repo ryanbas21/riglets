@@ -46,6 +46,7 @@
         gleam = { path = ./templates/gleam; description = "Gleam project with a rigup rig"; };
         purescript = { path = ./templates/purescript; description = "purescript project with a rigup rig"; };
         rescript = { path = ./templates/rescript; description = "ReScript project with a rigup rig"; };
+        elm = { path = ./templates/elm; description = "Elm application with a rigup rig"; };
       };
       # direnv loads this shell from the repository root. Keep it backed by
       # a real rig so $RIG_MANIFEST and the rig's tools are available there.

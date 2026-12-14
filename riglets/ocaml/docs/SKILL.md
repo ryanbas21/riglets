@@ -8,10 +8,9 @@ The OCaml compiler, Dune, `ocaml-lsp-server`, `ocamlformat` and Melange come fro
 
 ## First-time setup in an OCaml project
 
-- One-time per machine: `opam init`
-- Create the local switch from the project's opam file: `opam switch create . --deps-only --with-test`
-- Add development tools as needed: `opam install ocaml-lsp-server ocamlformat utop odoc`
-- Load the switch into the shell: `eval $(opam env)`
+- On first shell entry, the template initializes the opam root with `opam init --bare --yes` if needed, then creates a project-local switch using the Nix-provided system compiler and installs Dune, `ocaml-lsp-server` and `ocamlformat` once.
+- The shell hook activates the local switch automatically; no shell startup files are modified.
+- Add project dependencies and development tools to the project's opam files, then install them with `opam install . --deps-only --with-test` or the appropriate project command.
 
 ## Melange projects
 

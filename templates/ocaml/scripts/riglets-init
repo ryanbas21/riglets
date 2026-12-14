@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Initialize opam without modifying shell startup files, then create a local switch.
+set -e
+if ! opam var root >/dev/null 2>&1; then
+  echo "Riglets: initializing the opam root (one-time user-level setup)..."
+  opam init --bare --yes
+fi
+if [ ! -d _opam ]; then
+  echo "Riglets: creating the project-local opam switch..."
+  opam switch create . --packages=ocaml-system --yes
+fi
+if [ ! -f _opam/.riglets-init-complete ]; then
+  echo "Riglets: installing Dune and editor/formatting tools in the local switch..."
+  opam install --switch=. --yes dune ocaml-lsp-server ocamlformat
+  touch _opam/.riglets-init-complete
+fi

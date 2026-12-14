@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Initialize a Cabal package once, without prompting or changing user config.
+set -e
+if ! compgen -G '*.cabal' >/dev/null && [ ! -f package.yaml ] && [ ! -f cabal.project ]; then
+  echo "Riglets: initializing the Cabal project..."
+  cabal init --non-interactive --simple
+fi

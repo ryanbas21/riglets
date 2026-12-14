@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Create the project manifest/config once and install the local compiler/runtime.
+set -e
+if [ ! -f package.json ]; then
+  echo "Riglets: initializing the pnpm project..."
+  pnpm init --yes
+fi
+if [ ! -f rescript.json ]; then
+  name="$(basename "$PWD" | tr -cs '[:alnum:]_-' '-')"
+  cat > rescript.json <<EOF
+{
+  "name": "$name",
+  "sources": [{ "dir": "src", "subdirs": true }],
+  "package-specs": [{ "module": "esmodule", "in-source": true }],
+  "suffix": ".res.js"
+}
+EOF
+  mkdir -p src
+fi
+if [ ! -x node_modules/.bin/rescript ]; then
+  echo "Riglets: installing the project-local ReScript compiler and runtime..."
+  pnpm add -D rescript
+  pnpm add @rescript/runtime
+fi

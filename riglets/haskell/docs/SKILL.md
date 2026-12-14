@@ -11,8 +11,4 @@ ______________________________________________________________________
 
 ## setup
 
-mkdir myproj && cd myproj
-git init
-nix flake init -t github:ryanbas21/riglets#haskell
-git add -A && direnv allow # rig loads, cabal/ghc/hls now on PATH
-cabal init --interactive # or --non-interactive with flags
+Project initialization is automatic on first shell entry: the template runs `cabal init --non-interactive --simple` only when no `.cabal` package exists. Enter with `nix develop` (or `rigup shell`). Add dependencies to the generated `.cabal` file, then run `cabal build` and `cabal test`.

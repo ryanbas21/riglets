@@ -8,8 +8,8 @@ The rig provides the Gleam compiler and language server (`gleam lsp`), Erlang/OT
 
 ## Project setup
 
-- Create a project: `gleam new my_app`
-- Enter the project and fetch dependencies: `gleam deps download`
+- The template creates a starter project on first shell entry by running `gleam new` in a temporary directory and copying only missing files into the project.
+- Fetch dependencies with `gleam deps download`.
 - Run the application: `gleam run`
 - Run tests: `gleam test`
 - Format: `gleam format`
