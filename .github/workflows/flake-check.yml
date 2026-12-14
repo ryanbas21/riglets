@@ -30,6 +30,12 @@ jobs:
         uses: DeterminateSystems/magic-nix-cache-action@7a757cab7ee1211f45fdf169aa82f04b7296e697 # main
       - name: Resolve flake inputs
         run: nix flake lock
+      - name: Check template initializer shell syntax
+        run: |
+          set -euo pipefail
+          for initializer in templates/*/scripts/riglets-init; do
+            bash -n "$initializer"
+          done
       - name: Evaluate and build all riglet and composed-rig checks
         run: nix flake check --show-trace
       - name: Smoke-test exported project templates
