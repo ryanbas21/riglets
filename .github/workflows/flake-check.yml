@@ -32,3 +32,61 @@ jobs:
         run: nix flake lock
       - name: Evaluate and build all riglet and composed-rig checks
         run: nix flake check --show-trace
+      - name: Smoke-test exported project templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          for template in haskell typescript ocaml gleam purescript rescript; do
+            project="$(mktemp -d)"
+            echo "Checking template: ${template}"
+            (
+              cd "$project"
+              nix flake init --template "$GITHUB_WORKSPACE#${template}"
+              python3 - "$GITHUB_WORKSPACE" <<'PY'
+          from pathlib import Path
+          import sys
+
+          repo = Path(sys.argv[1]).resolve()
+          flake = Path("flake.nix")
+          content = flake.read_text()
+          content = content.replace(
+              'github:ryanbas21/riglets',
+              f'path:{repo}',
+          )
+          flake.write_text(content)
+          PY
+              nix flake check --no-build --show-trace
+              nix develop --dry-run --command true
+            )
+          done
+
+  check-darwin:
+    name: Check ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: aarch64-darwin
+            runner: macos-15
+          - system: x86_64-darwin
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install Nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31
+        with:
+          install_url: https://releases.nixos.org/nix/nix-2.34.8/install
+          extra_nix_config: |
+            accept-flake-config = true
+      - name: Verify runner architecture
+        run: |
+          actual="$(nix eval --raw --impure --expr builtins.currentSystem)"
+          test "$actual" = "${{ matrix.system }}"
+      - name: Set up Nix build cache
+        uses: DeterminateSystems/magic-nix-cache-action@7a757cab7ee1211f45fdf169aa82f04b7296e697 # main
+      - name: Resolve flake inputs
+        run: nix flake lock
+      - name: Evaluate and build Darwin riglet and composed-rig checks
+        run: nix flake check --show-trace
