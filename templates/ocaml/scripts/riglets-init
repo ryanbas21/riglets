@@ -9,7 +9,8 @@ if [ ! -d _opam ]; then
   echo "Riglets: creating the project-local opam switch..."
   opam switch create . --packages=ocaml-system --yes
 fi
-if ! opam list --switch=. --installed --short | grep -qx dune; then
+if [ ! -f _opam/.riglets-init-complete ]; then
   echo "Riglets: installing Dune and editor/formatting tools in the local switch..."
   opam install --switch=. --yes dune ocaml-lsp-server ocamlformat
+  touch _opam/.riglets-init-complete
 fi
