@@ -25,10 +25,8 @@ in
     # Defer the platform test until the entrypoint is invoked. On Linux,
     # delegate to rigup's upstream entrypoint; on Darwin, return no Pi
     # entrypoint because llm-agents does not publish the Pi package there.
-    entrypoint = lib.mkForce (rig:
-      if lib.hasSuffix "-linux" system
-      then upstreamPiModule.config.entrypoint rig
-      else null
-    );
+    entrypoint = lib.mkIf (lib.hasSuffix "-linux" system) (lib.mkForce (rig:
+      upstreamPiModule.config.entrypoint rig
+    ));
   };
 }

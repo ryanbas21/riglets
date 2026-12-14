@@ -3,7 +3,6 @@
     "file": {
       "list": "fd --type f --max-depth 4",
       "action": "Read and explain {{selected}}",
-      "preview": "bat --style=numbers --color=always {{selected}} 2>/dev/null || cat {{selected}}",
       "shortcut": "ctrl+f"
     },
     "git-diff": {
@@ -11,15 +10,17 @@
       "multiSelect": true,
       "shortcut": "ctrl+;",
       "action": {
-        "type": "bash",
-        "template": "printf '%s\\n' '{{selected}}' | xargs -I{} git diff -- \"{}\"" ,
-        "output": "editor"
+        "type": "editor",
+        "template": "Please inspect the Git diff for these selected paths:\n{{selected}}"
       }
     },
     "branch": {
       "list": "git branch --format='%(refname:short)'",
       "shortcut": "ctrl+b",
-      "action": { "type": "bash", "template": "git checkout {{selected}}" },
+      "action": {
+        "type": "editor",
+        "template": "Please check out this Git branch:\n{{selected}}"
+      },
       "placement": "aboveEditor"
     }
   }

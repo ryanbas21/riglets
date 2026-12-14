@@ -1,24 +1,24 @@
 [rigs.pi.riglets]
-self = ["pi"]
+self = ["pi", "git-fzf"]
 
 [rigs.ryan-agents.riglets]
-self = ["pi", "pi-personal", "obsidian"]
+self = ["pi", "pi-personal", "obsidian", "git-fzf"]
 
 [rigs.haskell.riglets]
-self = ["haskell", "git-setup"]
+self = ["haskell", "git-setup", "git-fzf"]
 rigup = ["code-search", "lsp-servers"]
 
 [rigs.ocaml.riglets]
-self = ["ocaml", "git-setup"]
+self = ["ocaml", "git-setup", "git-fzf"]
 rigup = ["code-search", "lsp-servers"]
 
 [rigs.typescript.riglets]
-self = ["typescript", "git-setup"]
+self = ["typescript", "git-setup", "git-fzf"]
 rigup = ["code-search", "lsp-servers"]
 
 [rigs.rescript.riglets]
-self = ["rescript"]
+self = ["rescript", "git-fzf"]
 
 [rigs.gleam.riglets]
-self = ["gleam", "git-setup"]
+self = ["gleam", "git-setup", "git-fzf"]
 rigup = ["code-search", "lsp-servers"]
