@@ -1,6 +1,5 @@
 {
   description = "Monorepo of rigup riglets";
-
   nixConfig = {
     extra-substituters = [ "https://cache.numtide.com" "https://rigup.cachix.org" ];
     extra-trusted-public-keys = [
@@ -8,7 +7,6 @@
       "rigup.cachix.org-1:0+eycVc+C66sup2VdP2dmJWYYYzY7HakY9Kcjsuuals="
     ];
   };
-
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     rigup = {
@@ -20,18 +18,15 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Official Obsidian agent skills, exposed by the obsidian riglet.
     obsidian-skills = {
       url = "github:obsidianmd/obsidian-skills";
       flake = false;
     };
-    # Personal Pi skills currently maintained with the dotfiles.
     personal-dotfiles = {
       url = "github:ryanbas21/dotfiles";
       flake = false;
     };
   };
-
   outputs = { nixpkgs, rigup, ... }@inputs:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
@@ -52,11 +47,10 @@
         purescript = { path = ./templates/purescript; description = "purescript project with a rigup rig"; };
         rescript = { path = ./templates/rescript; description = "ReScript project with a rigup rig"; };
       };
-
+      # direnv loads this shell from the repository root. Keep it backed by
+      # a real rig so $RIG_MANIFEST and the rig's tools are available there.
       devShells = forAllSystems (pkgs: {
-        default = pkgs.mkShell {
-          packages = with pkgs; [ ];
-        };
+        default = rigupOutputs.rigs.${pkgs.system}.ryan-agents.shell;
       });
     };
 }
