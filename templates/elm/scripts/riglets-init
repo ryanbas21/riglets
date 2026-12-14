@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# elm init is interactive; accept its standard project manifest once.
+set -e
+if [ ! -f elm.json ]; then
+  echo "Riglets: initializing the Elm project..."
+  printf 'y\n' | elm init
+fi
