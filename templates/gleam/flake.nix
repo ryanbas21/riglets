@@ -17,7 +17,7 @@
 
   outputs = { nixpkgs, rigup, ... }@inputs:
     let
-      base = rigup { inherit inputs; projectUri = "ryanbas21/riglets"; };
+      base = rigup { inherit inputs; projectUri = "your-org/your-project"; };
     in
     nixpkgs.lib.recursiveUpdate base {
       devShells = nixpkgs.lib.mapAttrs (_: rigs: { default = rigs.default.shell; }) base.rigs;
