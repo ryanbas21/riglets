@@ -44,4 +44,4 @@ enable = false
 enable = false
 ```
 
-The options are independent. For example, disabling zoxide leaves bat and fzf enabled. See the shell riglet README for complete composition examples.
+The options are independent. For example, disabling zoxide leaves bat and fzf enabled. An option disables only this riglet's contribution; if another riglet requires the same package, that dependency remains. The existing `git-fzf` riglet requires fzf, so fzf remains installed when `git-fzf` is also selected. See the shell riglet README for complete composition examples.
