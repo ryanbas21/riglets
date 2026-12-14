@@ -171,6 +171,8 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | --- | --- |
 | `pi` | Rigup's Pi entrypoint and Bun runtime |
 | `pi-personal` | Personal Pi settings, extensions, model-router input, Herdr config, utilities and personal skills |
+| `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
+| `git-setup` | Git setup that inherits the host user's Git configuration |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
 | `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; optional GHC package set |
 | `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
