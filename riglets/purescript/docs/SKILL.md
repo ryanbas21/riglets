@@ -8,7 +8,7 @@ The rig provides the PureScript compiler (purs), the legacy Spago CLI, Node.js 2
 
 ## First-time setup in a project
 
-- Initialize a project with `spago init`.
+- The template runs `spago init` on first shell entry when no Spago manifest exists.
 - Download dependencies with `spago install`.
 - Build with `spago build`.
 - Run tests with `spago test`.
