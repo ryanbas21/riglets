@@ -22,3 +22,7 @@ self = ["rescript", "git-fzf"]
 [rigs.gleam.riglets]
 self = ["gleam", "git-setup", "git-fzf"]
 rigup = ["code-search", "lsp-servers"]
+
+[rigs.elm.riglets]
+self = ["elm", "git-setup", "git-fzf"]
+rigup = ["code-search", "lsp-servers"]
