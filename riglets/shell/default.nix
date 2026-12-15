@@ -48,7 +48,6 @@ in
     meta = {
       description = "Composable interactive shell tools: zoxide, bat and fzf";
       intent = "toolbox";
-      disclosure = "lazy";
       status = "stable";
       version = "0.1.0";
       whenToUse = [
