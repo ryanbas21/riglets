@@ -81,6 +81,8 @@ jobs:
           for initializer in templates/*/scripts/riglets-init; do
             bash -n "$initializer"
           done
+      - name: Test template initializer behavior
+        run: bash .github/scripts/test-template-initializers.sh
       - name: Evaluate and build all riglet and composed-rig checks
         run: nix flake check --show-trace
       - name: Inspect generated RIG.md manifest
