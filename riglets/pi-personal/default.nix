@@ -14,7 +14,7 @@ let
     chmod -R u+w "$out"
 
     # Model routing is deployment policy, supplied by an overridable flake input.
-    cp ${./../../config/model-router/model-router.json} \
+    cp ${self.inputs.model-router}/model-router.json \
       "$out/.pi/agent/model-router.json"
 
     # Preserve the existing personal skill library as part of this riglet.
