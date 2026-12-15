@@ -12,6 +12,8 @@ let
     mkdir -p "$out"
     cp -R ${./config}/. "$out/"
     chmod -R u+w "$out"
+    # Herdr is a standalone riglet; do not deploy its config from Pi preferences.
+    rm -rf "$out/herdr"
 
     # Model routing is deployment policy, supplied by an overridable flake input.
     cp ${self.inputs.model-router}/model-router.json \
@@ -33,7 +35,6 @@ in
       self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.rtk
       self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.plannotator
       self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.plannotator-tui
-      self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr
       (lib.lowPrio pkgs.nodejs)
       nodeGyp
       pkgs.python3
@@ -44,7 +45,7 @@ in
     ];
 
     meta = {
-      description = "Personal Pi preferences, extensions, skills and agent utilities";
+      description = "Personal Pi preferences, extensions, skills and supporting tools";
       intent = "base";
       disclosure = "none";
       status = "stable";
