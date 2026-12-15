@@ -12,7 +12,6 @@ The [`YPares/rigup.nix` riglet collection](https://github.com/YPares/rigup.nix/t
 
 This repository **does not mirror or take ownership of that collection**. It consumes upstream riglets directly where they fit, and focuses on project environments, language toolchains, templates, and additional personal workflows. A project can select riglets from both sources in one `rigup.toml`; use the upstream implementation rather than duplicating it here. Where this repository needs a deliberate local adaptation, it should remain a small, clearly documented wrapper around the upstream module.
 
-
 **Maturity:** this is a new, personal project. Expect rough edges and breaking changes. It is provided as-is, without guarantees; review the Nix expressions and initialization scripts before using them, and use it at your own risk. Contributions and feedback are welcome, but compatibility and long-term support are not promised.
 
 A **riglet** is a composable capability: it can bundle documentation (often a `SKILL.md`), executable tools, and the configuration those tools need. Documentation is optional for tooling-only riglets; a skill-focused riglet can also be documentation-only. A **rig** combines riglets into a project environment: a development shell with the required tools on `PATH`, plus a generated `RIG.md` manifest that tells the agent what is available and when to use it.
@@ -197,6 +196,7 @@ Other examples consume upstream riglets directly from the `rigup` flake:
 | `lsp-servers` | Selected directly for language-server tooling |
 
 Explore the [full upstream riglet collection](https://github.com/YPares/rigup.nix/tree/main/riglets) for its other harnesses, integrations, and Rigup knowledge.
+
 ## Update the pinned riglet source
 
 After a new version of this repository is published, update the consuming project's flake input:
