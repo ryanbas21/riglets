@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: rescript description: Develop ReScript applications with the project's pinned ReScript compiler and Node.js tooling.
+---
+name: rescript
+description: Develop ReScript applications with the project's pinned ReScript compiler and Node.js tooling.
+---
 
 # ReScript
 
