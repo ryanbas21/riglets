@@ -6,6 +6,12 @@ The goal is to keep **agent setup independent from Nix project configuration**. 
 
 This repository uses [Rigup](https://github.com/YPares/rigup.nix) to compose those pieces. Its riglets can provide Nix packages, configuration, and agent-facing knowledge; project templates provide a starting point for a new codebase. You can use the Nix development environment without adopting my agent setup, or compose in only the agent capabilities you want.
 
+## Upstream riglets and ownership
+
+The [`YPares/rigup.nix` riglet collection](https://github.com/YPares/rigup.nix/tree/main/riglets) is the upstream project's collection and remains the canonical home for those riglets. It includes agent-harness integrations, shared agent tooling and MCP integrations, plus knowledge about Rigup and creating riglets.
+
+This repository **does not mirror or take ownership of that collection**. It consumes upstream riglets directly where they fit, and focuses on project environments, language toolchains, templates, and additional personal workflows. A project can select riglets from both sources in one `rigup.toml`; use the upstream implementation rather than duplicating it here. Where this repository needs a deliberate local adaptation, it should remain a small, clearly documented wrapper around the upstream module.
+
 **Maturity:** this is a new, personal project. Expect rough edges and breaking changes. It is provided as-is, without guarantees; review the Nix expressions and initialization scripts before using them, and use it at your own risk. Contributions and feedback are welcome, but compatibility and long-term support are not promised.
 
 A **riglet** is a composable capability: it can bundle documentation (often a `SKILL.md`), executable tools, and the configuration those tools need. Documentation is optional for tooling-only riglets; a skill-focused riglet can also be documentation-only. A **rig** combines riglets into a project environment: a development shell with the required tools on `PATH`, plus a generated `RIG.md` manifest that tells the agent what is available and when to use it.
@@ -169,7 +175,7 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | `herdr` | Herdr terminal workspace manager and its independent personal configuration, keybindings and plugin actions (Linux package) |
 | `shell` | Composable interactive shell tools: zoxide, bat and fzf (each independently configurable) |
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
-| `git-setup` | Upstream Git tooling and safety defaults, with host Git identity/config preserved by this repository wrapper |
+| `git-setup` (local wrapper) | Imports upstream Git tooling and safety defaults, while preserving host Git identity/config |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
 | `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; Cabal manages project dependencies |
 | `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
@@ -179,13 +185,17 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | `rescript` | Node.js 24 and pnpm; projects pin their ReScript compiler and editor tooling |
 | `elm` | Elm compiler, elm-format and elm-language-server |
 
-The table above lists riglets defined in this repository. Project examples also use these riglets from the upstream `rigup` flake:
+The table above lists capabilities maintained in this repository. The local `git-setup` entry is intentionally only an adapter: it imports the upstream `git-setup` module and changes the identity configuration so the host user's Git identity is preserved.
 
-| Upstream riglet | Purpose |
+Other examples consume upstream riglets directly from the `rigup` flake:
+
+| Upstream-owned riglet | How this repository uses it |
 | --- | --- |
-| `git-setup` | Upstream Git setup with Rigup-managed agent identity; use the local `my-riglets = ["git-setup"]` wrapper when you want to preserve host Git configuration |
-| `code-search` | Code search tools and workflows |
-| `lsp-servers` | Language-server tooling |
+| `git-setup` | Imported by the local wrapper described above; upstream owns the underlying tooling and safety defaults |
+| `code-search` | Selected directly for agent-facing code search tools and workflows |
+| `lsp-servers` | Selected directly for language-server tooling |
+
+Explore the [full upstream riglet collection](https://github.com/YPares/rigup.nix/tree/main/riglets) for its other harnesses, integrations, and Rigup knowledge.
 
 ## Update the pinned riglet source
 
