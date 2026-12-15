@@ -100,6 +100,8 @@ rigup = ["code-search", "lsp-servers"]
 
 You can instead select another harness, omit an agent harness entirely, or add only a reusable capability/skill riglet. A riglet does not need to be a skill-only package: tooling and the instructions that explain how to use it can live together. When a riglet is primarily a standalone skill, name it `<topic>-skill`; use `<topic>-skills` for a curated collection. Existing names remain stable for compatibility. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. `herdr` is a separate terminal-workspace capability and can be composed with Pi, another harness, or no agent harness at all. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
 
+To launch the configured Pi entrypoint, run `rigup run .#default`. Leave `pi` out when you want only the development shell.
+
 ### Shell tools
 
 The project templates also include the composable `shell` riglet by default. It provides `zoxide` (the `z` command), `bat`, and `fzf`; each tool can be disabled independently in `rigup.toml`. You can keep all three, opt out of just one, or disable the whole set.
@@ -124,29 +126,6 @@ inputs = {
 ```
 
 The supplied directory must contain `model-router.json`. This keeps model selection and routing policy outside the Riglets repository while preserving an out-of-the-box default.
-
-## Launch the project agent
-
-The project templates start with language tooling and the shared shell utilities, but no agent harness, so their default rig opens as a development shell:
-
-```sh
-rigup shell .#default
-```
-
-To launch Pi as well, explicitly add `pi` to the project's rig in `rigup.toml`. For example:
-
-```toml
-[rigs.default.riglets]
-my-riglets = ["typescript", "pi"]
-```
-
-Then launch the configured rig:
-
-```sh
-rigup run .#default
-```
-
-Add `pi-personal`, `herdr`, or `obsidian` independently when you want those personal Pi settings, terminal workspace tools, or skills.
 
 ## Use a rig directly from GitHub
 
@@ -208,21 +187,9 @@ The table above lists riglets defined in this repository. Project examples also 
 | `code-search` | Code search tools and workflows |
 | `lsp-servers` | Language-server tooling |
 
-## Customize a project's rig
+## Update the pinned riglet source
 
-A project's `rigup.toml` selects the riglets that make up each rig. For example:
-
-```toml
-[rigs.default.riglets]
-my-riglets = ["haskell"]       # this repository, using the flake input name "my-riglets"
-rigup = ["code-search"]        # riglets exported by rigup.nix
-```
-
-The Haskell rig provides the compiler and development tools. Declare project libraries in the package's `.cabal` file and let Cabal resolve them; the rig does not maintain a separate GHC package list.
-
-The key under `[rigs.default.riglets]` must match a flake input name in your project's `flake.nix`. Use `self` for riglets defined in the project itself.
-
-To update the pinned riglet repository after changes are published:
+After a new version of this repository is published, update the consuming project's flake input:
 
 ```sh
 nix flake update my-riglets
@@ -298,10 +265,3 @@ self:
 
 To reuse another riglet, import it through the flake inputs, for example `imports = [ self.inputs.rigup.riglets.code-search ]`.
 
-## Gotchas
-
-- Run `git add -A` after adding files. Untracked files are invisible to Nix flakes.
-- `checkRiglets = true` and `checkRigs = true` in the root `flake.nix` enable flake checks that build individual riglets and composed rigs.
-- `pi` is the reusable harness; `pi-personal` is an opt-in personal configuration; `obsidian` exposes the official Obsidian skill collection as an opt-in riglet. The `ryan-agents` convenience rig composes all three for the maintainer only.
-- Language riglets never import agent or personal riglets. Each project chooses its composition explicitly in `rigup.toml`.
-- Each rig exposes its riglet documentation under `docRoot`, one directory per riglet. Harness integrations can map those directories into their skill discovery path.
