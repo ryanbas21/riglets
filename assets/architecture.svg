@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920" role="img" aria-labelledby="title desc">
   <title id="title">Riglets architecture</title>
   <desc id="desc">A project selects independent riglets through rigup.toml. Rigup composes language, tooling, agent harness and knowledge riglets into a rig that provides a development shell, configuration and an agent-facing RIG.md manifest. An agent harness is optional.</desc>
   <defs>
@@ -22,7 +22,7 @@
     </style>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
   </defs>
-  <rect width="1200" height="900" rx="26" fill="#f8fafc"/>
+  <rect width="1200" height="920" rx="26" fill="#f8fafc"/>
   <text x="600" y="58" text-anchor="middle" class="heading">Compose the environment you need</text>
   <text x="600" y="88" text-anchor="middle" class="sub">Riglets are independent capabilities. A rig is the selected composition.</text>
 
