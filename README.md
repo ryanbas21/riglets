@@ -252,7 +252,7 @@ nix flake check
 
 See [Riglets, skills and the RIG.md manifest](docs/riglets-and-skills.md) for the composition and documentation conventions, including Nix metadata, optional `SKILL.md` documentation, disclosure, and naming.
 
-1. Create `riglets/<name>/default.nix`. Add `docs/` with a root `SKILL.md` when the riglet provides agent-facing knowledge; tooling-only riglets do not need documentation.
+1. Create `riglets/<name>/default.nix`. Add `docs/` with a root `SKILL.md` when the riglet provides agent-facing knowledge. A riglet with no docs must set `meta.disclosure = "none"`; otherwise Rigup expects its `mainDocFile` to exist.
 2. Define `config.riglets.<name>` in the module; the name must match the directory.
 3. Add a test rig to the root `rigup.toml`:
 
