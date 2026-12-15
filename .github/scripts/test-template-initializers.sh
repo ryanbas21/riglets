@@ -73,7 +73,14 @@ export OPAM_STATE="$tmp_root/opam-root"
 
 # Every template must actually invoke its initializer from the dev-shell hook.
 for template in haskell typescript ocaml gleam purescript rescript elm; do
-  grep -Fq 'bash "$PWD/scripts/riglets-init"' "$repo_root/templates/$template/flake.nix"
+  flake="$repo_root/templates/$template/flake.nix"
+  grep -Fq 'bash "$PWD/scripts/riglets-init"' "$flake"
+  if [[ "$template" == ocaml ]]; then
+    grep -Fq 'opam env --switch=.' "$flake"
+  elif grep -Fq 'opam env --switch=.' "$flake"; then
+    echo "Unexpected opam activation in $template template" >&2
+    exit 1
+  fi
 done
 
 run_fresh() {
