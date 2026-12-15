@@ -1,6 +1,10 @@
 [rigs.pi.riglets]
 self = ["pi", "git-fzf", "shell"]
 
+# Keep a minimal standalone composition to prove Herdr does not depend on Pi.
+[rigs.herdr.riglets]
+self = ["herdr"]
+
 [rigs.ryan-agents.riglets]
 self = ["pi", "pi-personal", "herdr", "obsidian", "git-fzf", "shell"]
 
