@@ -37,6 +37,11 @@ in
 
     docs = riglib.writeFileTree {
       "SKILL.md" = ''
+        ---
+        name: git-fzf
+        description: Browse Git branches, commits, tags and other objects with fzf shell bindings.
+        ---
+
         # fzf Git bindings
 
         This riglet packages the upstream [junegunn/fzf-git.sh](https://github.com/junegunn/fzf-git.sh)
