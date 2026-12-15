@@ -5,7 +5,6 @@ self:
     meta = {
       description = "Official Obsidian skills for Markdown, Bases, Canvas, CLI, sync, web extraction and templates";
       intent = "toolbox";
-      disclosure = "lazy";
       status = "stable";
       version = "0.1.0";
       whenToUse = [
