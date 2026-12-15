@@ -79,7 +79,6 @@ in
     meta = {
       description = "Node 24, pnpm and TypeScript tooling, plus conventions for TypeScript work";
       intent = "cookbook";
-      disclosure = "lazy";
       status = "experimental";
       version = "0.2.0";
       whenToUse = [
