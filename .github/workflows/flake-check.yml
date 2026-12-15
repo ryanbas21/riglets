@@ -83,6 +83,11 @@ jobs:
           done
       - name: Evaluate and build all riglet and composed-rig checks
         run: nix flake check --show-trace
+      - name: Inspect generated RIG.md manifest
+        run: |
+          nix build .#rigs.x86_64-linux.ryan-agents.home -o /tmp/rig-home
+          echo "===== Generated RIG.md ====="
+          cat /tmp/rig-home/RIG.md
       - name: Smoke-test exported project templates
         shell: bash
         run: |

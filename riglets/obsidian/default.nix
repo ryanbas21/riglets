@@ -25,6 +25,11 @@ self:
       cp -R ${self.inputs.obsidian-skills}/plugins/obsidian/skills/. $out/
 
       cat > $out/SKILL.md <<'EOF'
+      ---
+      name: obsidian
+      description: Choose and follow the official Obsidian skills for Markdown, Bases, Canvas, CLI, vault sync, web extraction, and templates.
+      ---
+
       # Obsidian skills
 
       This riglet exposes the official skills from

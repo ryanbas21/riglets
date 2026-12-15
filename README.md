@@ -2,7 +2,9 @@
 
 A collection of [rigup](https://github.com/YPares/rigup.nix) riglets and project templates.
 
-A **riglet** packages an agent skill (`SKILL.md`) with the tools it needs. A **rig** combines riglets into a project environment: a development shell with the required tools on `PATH`, plus a `RIG.md` manifest for the agent.
+A **riglet** is a composable capability: it can bundle agent instructions and reference material (`SKILL.md`), executable tools, and the configuration those tools need. A **rig** combines riglets into a project environment: a development shell with the required tools on `PATH`, plus a generated `RIG.md` manifest that tells the agent what is available and when to use it.
+
+For the composition model, skill naming convention, and how agents should use `RIG.md`, see **[Riglets, skills and the RIG.md manifest](docs/riglets-and-skills.md)**.
 
 ## Quick start
 
@@ -88,7 +90,7 @@ my-riglets = ["haskell", "pi", "pi-personal", "obsidian"]
 rigup = ["git-setup", "code-search", "lsp-servers"]
 ```
 
-You can instead select another harness, omit an agent harness entirely, or add only a reusable skill. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
+You can instead select another harness, omit an agent harness entirely, or add only a reusable capability/skill riglet. A riglet does not need to be a skill-only package: tooling and the instructions that explain how to use it can live together. When a riglet is primarily a standalone skill, name it `<topic>-skill`; use `<topic>-skills` for a curated collection. Existing names remain stable for compatibility. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
 
 ### Shell tools
 
@@ -240,6 +242,8 @@ nix flake check
 ```
 
 ## Add a riglet
+
+See [Riglets, skills and the RIG.md manifest](docs/riglets-and-skills.md) for the composition and documentation conventions, including `SKILL.md` metadata, disclosure, and naming.
 
 1. Create `riglets/<name>/default.nix` and `riglets/<name>/docs/SKILL.md`.
 2. Define `config.riglets.<name>` in the module; the name must match the directory.
