@@ -51,45 +51,84 @@ The keys (`self`, `rigup`, and any other flake input name) identify where the se
 
 Keep project compositions intentional. Language tooling should not implicitly pull in a harness, personal preferences, or unrelated skill collections. Use imports inside a riglet only when it has a genuine dependency on another riglet; otherwise, compose them at the rig level.
 
-## Write useful skill documentation
+## Write discoverable skill documentation
 
-A skill-oriented riglet should expose a root `SKILL.md` through its `docs` output. Follow the Agent Skills frontmatter convention:
+Rigup discovers riglets through Nix metadata, not by parsing the YAML frontmatter in `SKILL.md`. For each riglet, the generated manifest uses metadata from `meta`:
+
+- `description`: a concise statement of what the riglet provides.
+- `whenToUse`: concrete situations that should trigger consulting the riglet.
+- `keywords`: useful search and matching terms.
+- `intent`: what kind of knowledge the document contains (`sourcebook`, `toolbox`, `cookbook`, or `playbook`).
+- `mainDocFile`: the document the agent should read first; it defaults to `SKILL.md`.
+
+For example:
+
+```nix
+meta = {
+  description = "Guidance for building Effect applications with services, layers and typed errors";
+  intent = "cookbook";
+  whenToUse = [
+    "Writing Effect services or layers"
+    "Modeling and handling errors in Effect programs"
+  ];
+  keywords = [ "typescript" "effect" "services" "layers" ];
+  # disclosure defaults to "lazy" in Rigup.
+};
+```
+
+The description and `whenToUse` entries are the primary discovery cues. Make them concrete and task-oriented; avoid generic phrases such as "helps with development". An empty `whenToUse` list means Rigup treats the riglet as something the agent should consult immediately at startup, so skill-focused riglets should normally provide explicit use cases.
+
+A skill-oriented riglet should expose its main document through `docs`, normally as a root `SKILL.md`. Follow the Agent Skills frontmatter convention in that file too, so the document remains portable and understandable in other skill-compatible environments:
 
 ```yaml
 ---
-name: example-skill
-description: A concise explanation of what this skill does and when it should be used.
+name: effect-skill
+description: Build Effect applications using services, layers, schemas, and typed error handling.
 ---
 ```
 
-The description should be specific enough to support discovery. In the Nix module, provide useful `meta.description`, `meta.whenToUse`, and `meta.keywords` values as well. These are the agent's trigger and discovery cues; avoid generic phrases such as "helps with development".
+That frontmatter is useful to Agent Skills consumers, but it does not replace Rigup's Nix `meta` fields and is not what Rigup uses to generate `RIG.md`.
 
-Keep the root `SKILL.md` focused. Put detailed workflows, reference material, and larger examples in adjacent files, then link to them from the skill guide. This allows the agent to load only the relevant details when needed.
+Keep the main `SKILL.md` focused. Put detailed workflows, reference material, and larger examples in adjacent files, then link to them from the main document. Rigup instructs the agent to read supporting files only when the main document points to them.
 
-For skill-oriented riglets, prefer `meta.disclosure = "lazy"` unless there is a concrete reason to inject more content immediately. Make `whenToUse` describe the actual tasks that should trigger the skill. The riglet should not rely on the agent reading every skill in the rig on every task.
+## How the agent discovers and uses skills
 
-## RIG.md is the generated table of contents
+Only riglets selected into the active rig are available to the agent. During a build, Rigup generates `RIG.md` from the selected riglets' metadata and documentation paths.
+
+With the default `disclosure = "lazy"`, each riglet's manifest entry includes its name, version, intent, a short explanation of what it contains, description, keywords, applicable `whenToUse` use cases, and the source path to its `mainDocFile`. The contents of the main document are not embedded in the manifest.
+
+The agent-facing workflow written into `RIG.md` is:
+
+1. Read the manifest and match the task against the riglets' `whenToUse` entries.
+2. Read the linked `mainDocFile` for each matching riglet. This is the riglet's primary operational knowledge; do not treat a riglet as an executable tool.
+3. Follow references and relative links explicitly mentioned by that main document, only when their details are needed. Do not search the docs directory speculatively.
+4. Use the tools described by the document. In a built home, the tools are under `.local/bin` after sourcing `activate.sh`; in `rigup shell`, the tools are already on `PATH`.
+
+If `whenToUse` is empty, Rigup's schema defines that as a request to consult the riglet immediately at startup. Avoid empty use-case lists for optional skills, or they will not behave like opt-in, task-matched knowledge.
+
+## RIG.md is a generated manifest, not a skill file
 
 `RIG.md` is generated by Rigup when a rig is built. It is not a source file to author or maintain by hand, and it should not be copied into individual riglets.
 
-A built rig contains the manifest and the resources it indexes:
+A built home contains:
 
-- `RIG.md`: the agent-facing table of contents for the composed rig.
-- `bin/`: links to the tools supplied by the riglets.
-- `docs/`: per-riglet documentation, available for progressive/lazy loading.
-- `.config/`: merged tool and harness configuration.
+- `RIG.md`: the agent-facing manifest and workflow instructions.
+- `docs/<riglet-name>/`: each selected riglet's documentation tree.
+- `.local/bin/`: the combined tool executables.
+- `.config/`: merged configuration for wrapped tools.
+- `activate.sh`: adds the rig's tool directory to `PATH`.
 
-The manifest describes which riglets are available, what they do, when the agent should consult them, and where their documentation and tools live. Paths are resolved to the built resources, so the agent can use the exact files and executables supplied by the composition.
+In `rigup shell`, Rigup exposes `$RIG_MANIFEST` (the generated manifest) and `$RIG_DOCS` (the documentation root), and puts the rig's tools on `PATH`.
 
-The manifest should stay small enough to serve as an index. It does not need to inline every `SKILL.md` or reference file. The intended flow is:
+The manifest's disclosure setting controls how much of each main document is shown:
 
-1. At the start of a task, the harness or agent is given the rig's `RIG.md`.
-2. The agent matches the task against the riglet descriptions and `whenToUse` guidance.
-3. It opens the relevant riglet's `SKILL.md`.
-4. It follows links to supporting references only when the task needs that detail.
-5. It invokes the riglet's tools from the built rig when required.
+- `lazy` (the default): show metadata and the document path; the agent reads the document when its use cases match.
+- `shallow-toc`: include a table of contents for the main document (heading levels 1–2).
+- `deep-toc`: include the full table of contents.
+- `eager`: inline the full main document in the manifest.
+- `none`: omit the riglet from the manifest.
 
-This progressive disclosure keeps unrelated skill documentation out of the active context while making the complete knowledge available on demand.
+Most optional skills should use the default lazy disclosure. Rigup's schema already defaults to `lazy`; avoid hard-coding it in a riglet module, so consumers can override the disclosure policy when composing their rig.
 
 ## Inspect the manifest and composition
 
@@ -102,6 +141,11 @@ rigup show --detailed .
 rigup inspect
 ```
 
-Inside `rigup shell`, the generated manifest path is exposed as `$RIG_MANIFEST`. Use that path when checking what the current project composition makes available.
+Inside `rigup shell`, inspect the generated manifest and docs roots with:
+
+```sh
+cat "$RIG_MANIFEST"
+ls "$RIG_DOCS"
+```
 
 When a riglet changes, update its own module and documentation; Rigup will regenerate the manifest from the composed rig. Do not hand-edit generated `RIG.md` output.
