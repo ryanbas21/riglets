@@ -2,7 +2,7 @@
 
 A collection of [rigup](https://github.com/YPares/rigup.nix) riglets and project templates.
 
-A **riglet** is a composable capability: it can bundle agent instructions and reference material (`SKILL.md`), executable tools, and the configuration those tools need. A **rig** combines riglets into a project environment: a development shell with the required tools on `PATH`, plus a generated `RIG.md` manifest that tells the agent what is available and when to use it.
+A **riglet** is a composable capability: it can bundle documentation (often a `SKILL.md`), executable tools, and the configuration those tools need. Documentation is optional for tooling-only riglets; a skill-focused riglet can also be documentation-only. A **rig** combines riglets into a project environment: a development shell with the required tools on `PATH`, plus a generated `RIG.md` manifest that tells the agent what is available and when to use it.
 
 For the composition model, skill naming convention, and how agents should use `RIG.md`, see **[Riglets, skills and the RIG.md manifest](docs/riglets-and-skills.md)**.
 
@@ -175,13 +175,12 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 
 ## Available riglets
 
-| Riglet | Tools / purpose |
+| Riglet in this repository | Tools / purpose |
 | --- | --- |
 | `pi` | Rigup's Pi entrypoint and Bun runtime |
 | `pi-personal` | Personal Pi settings, extensions, model-router input, Herdr config, utilities and personal skills |
 | `shell` | Composable interactive shell tools: zoxide, bat and fzf (each independently configurable) |
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
-| `git-setup` | Git setup that inherits the host user's Git configuration |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
 | `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; optional GHC package set |
 | `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
@@ -190,6 +189,14 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | `purescript` | PureScript compiler, Spago, Node.js 24 and esbuild |
 | `rescript` | Node.js 24 and pnpm; projects pin their ReScript compiler and editor tooling |
 | `elm` | Elm compiler, elm-format and elm-language-server |
+
+The table above lists riglets defined in this repository. Project examples also use these riglets from the upstream `rigup` flake:
+
+| Upstream riglet | Purpose |
+| --- | --- |
+| `git-setup` | Git setup that inherits the host user's Git configuration |
+| `code-search` | Code search tools and workflows |
+| `lsp-servers` | Language-server tooling |
 
 ## Customize a project's rig
 
@@ -243,9 +250,9 @@ nix flake check
 
 ## Add a riglet
 
-See [Riglets, skills and the RIG.md manifest](docs/riglets-and-skills.md) for the composition and documentation conventions, including `SKILL.md` metadata, disclosure, and naming.
+See [Riglets, skills and the RIG.md manifest](docs/riglets-and-skills.md) for the composition and documentation conventions, including Nix metadata, optional `SKILL.md` documentation, disclosure, and naming.
 
-1. Create `riglets/<name>/default.nix` and `riglets/<name>/docs/SKILL.md`.
+1. Create `riglets/<name>/default.nix`. Add `docs/` with a root `SKILL.md` when the riglet provides agent-facing knowledge. A riglet with no docs must set `meta.disclosure = "none"`; otherwise Rigup expects its `mainDocFile` to exist.
 2. Define `config.riglets.<name>` in the module; the name must match the directory.
 3. Add a test rig to the root `rigup.toml`:
 
@@ -269,13 +276,14 @@ self:
     tools = [ pkgs.something ];
     meta = {
       description = "...";
-      intent = "cookbook"; # base | sourcebook | toolbox | cookbook | playbook
+      intent = "toolbox"; # sourcebook | toolbox | cookbook | playbook
+      # Use intent = "base" only for an implementation riglet with disclosure = "none".
       status = "experimental";
       version = "0.1.0";
       whenToUse = [ "..." ];
       keywords = [ "..." ];
     };
-    docs = ./docs;
+    # docs = ./docs; # optional; include when this riglet has agent-facing documentation.
   };
 }
 ```
