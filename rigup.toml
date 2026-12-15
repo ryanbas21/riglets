@@ -2,7 +2,7 @@
 self = ["pi", "git-fzf", "shell"]
 
 [rigs.ryan-agents.riglets]
-self = ["pi", "pi-personal", "obsidian", "git-fzf", "shell"]
+self = ["pi", "pi-personal", "herdr", "obsidian", "git-fzf", "shell"]
 
 [rigs.haskell.riglets]
 self = ["haskell", "git-setup", "git-fzf", "shell"]

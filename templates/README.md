@@ -38,7 +38,8 @@ identifier is used by rigup to identify the consuming project in diagnostics.
 
 Not every riglet needs a starter project. The repository also provides
 reusable capabilities such as `pi` (the Pi agent harness), `pi-personal`
-(personal Pi configuration), `obsidian` (Obsidian skills), `git-fzf`
+(personal Pi configuration), `herdr` (terminal workspace manager and personal
+configuration), `obsidian` (Obsidian skills), `git-fzf`
 (fzf-powered Git pickers), and `git-setup` (host Git configuration
 integration). Add these to a project's `rigup.toml` when needed; they are
 intentionally not separate language templates.
