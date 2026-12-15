@@ -90,6 +90,15 @@ run_fresh() {
   (
     cd "$project"
     bash "$repo_root/templates/$template/scripts/riglets-init"
+    case "$template" in
+      haskell) test -f mock-project.cabal ;;
+      typescript) test -f package.json ;;
+      ocaml) test -f _opam/.riglets-init-complete ;;
+      gleam) test -f gleam.toml && test -f src/main.gleam ;;
+      purescript) test -f spago.yaml ;;
+      rescript) test -f package.json && test -f rescript.json && test -x node_modules/.bin/rescript ;;
+      elm) test -f elm.json ;;
+    esac
     # Snapshot generated files, then prove a second entry is idempotent.
     find . -type f -print0 | sort -z | xargs -0 sha256sum > "$tmp_root/$template.first"
     bash "$repo_root/templates/$template/scripts/riglets-init"
