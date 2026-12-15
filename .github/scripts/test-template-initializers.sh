@@ -67,7 +67,14 @@ for tool in cabal pnpm opam gleam spago elm; do
 done
 
 export PATH="$mock_bin:$PATH"
+export HOME="$tmp_root/home"
+mkdir -p "$HOME"
 export OPAM_STATE="$tmp_root/opam-root"
+
+# Every template must actually invoke its initializer from the dev-shell hook.
+for template in haskell typescript ocaml gleam purescript rescript elm; do
+  grep -Fq 'bash "$PWD/scripts/riglets-init"' "$repo_root/templates/$template/flake.nix"
+done
 
 run_fresh() {
   local template="$1"
@@ -132,3 +139,7 @@ echo "PASS: rescript preserves existing manifests"
 test -f "$OPAM_STATE"
 test -f "$tmp_root/ocaml/_opam/.riglets-init-complete"
 echo "PASS: OCaml root and project-local switch are isolated"
+
+# Initializers must not modify host shell startup files.
+test -z "$(find "$HOME" -type f -print -quit)"
+echo "PASS: no host shell startup files modified"
