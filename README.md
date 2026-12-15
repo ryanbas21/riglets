@@ -92,11 +92,11 @@ To opt into the personal Pi setup and Obsidian skills as well:
 
 ```toml
 [rigs.default.riglets]
-my-riglets = ["haskell", "pi", "pi-personal", "obsidian", "git-setup"]
+my-riglets = ["haskell", "pi", "pi-personal", "herdr", "obsidian", "git-setup"]
 rigup = ["code-search", "lsp-servers"]
 ```
 
-You can instead select another harness, omit an agent harness entirely, or add only a reusable capability/skill riglet. A riglet does not need to be a skill-only package: tooling and the instructions that explain how to use it can live together. When a riglet is primarily a standalone skill, name it `<topic>-skill`; use `<topic>-skills` for a curated collection. Existing names remain stable for compatibility. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
+You can instead select another harness, omit an agent harness entirely, or add only a reusable capability/skill riglet. A riglet does not need to be a skill-only package: tooling and the instructions that explain how to use it can live together. When a riglet is primarily a standalone skill, name it `<topic>-skill`; use `<topic>-skills` for a curated collection. Existing names remain stable for compatibility. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. `herdr` is a separate terminal-workspace capability and can be composed with Pi, another harness, or no agent harness at all. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
 
 ### Shell tools
 
@@ -144,7 +144,7 @@ Then launch the configured rig:
 rigup run .#default
 ```
 
-Add `pi-personal` or `obsidian` only if you want those additional personal settings or skills.
+Add `pi-personal`, `herdr`, or `obsidian` independently when you want those personal Pi settings, terminal workspace tools, or skills.
 
 ## Use a rig directly from GitHub
 
@@ -184,7 +184,8 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | Riglet in this repository | Tools / purpose |
 | --- | --- |
 | `pi` | Rigup's Pi entrypoint and Bun runtime |
-| `pi-personal` | Personal Pi settings, extensions, overridable model-router config, Herdr config, utilities and personal skills |
+| `pi-personal` | Personal Pi settings, extensions, overridable model-router config, supporting tools and personal skills |
+| `herdr` | Herdr terminal workspace manager and its independent personal configuration, keybindings and plugin actions (Linux package) |
 | `shell` | Composable interactive shell tools: zoxide, bat and fzf (each independently configurable) |
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
 | `git-setup` | Upstream Git tooling and safety defaults, with host Git identity/config preserved by this repository wrapper |
