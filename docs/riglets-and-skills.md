@@ -58,7 +58,7 @@ Rigup discovers riglets through Nix metadata, not by parsing the YAML frontmatte
 - `description`: a concise statement of what the riglet provides.
 - `whenToUse`: concrete situations that should trigger consulting the riglet.
 - `keywords`: useful search and matching terms.
-- `intent`: what kind of knowledge the document contains (`sourcebook`, `toolbox`, `cookbook`, or `playbook`).
+- `intent`: what kind of knowledge the document contains (`sourcebook`, `toolbox`, `cookbook`, or `playbook`). Rigup also supports `base` for implementation-only riglets; `base` must use `disclosure = "none"` and is not shown in the manifest.
 - `mainDocFile`: the document the agent should read first; it defaults to `SKILL.md`.
 
 For example:
