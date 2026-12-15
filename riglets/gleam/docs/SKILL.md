@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: gleam description: Build, test, format and run Gleam projects targeting the Erlang VM or JavaScript.
+---
+name: gleam
+description: Build, test, format and run Gleam projects targeting the Erlang VM or JavaScript.
+---
 
 # Gleam
 
