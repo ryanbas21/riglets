@@ -26,6 +26,12 @@
       url = "github:ryanbas21/dotfiles";
       flake = false;
     };
+    # Separate routing policy so consumers can replace it without overriding
+    # the rest of the personal Pi configuration.
+    model-router = {
+      url = "path:./config/model-router";
+      flake = false;
+    };
   };
   outputs = { nixpkgs, rigup, ... }@inputs:
     let
