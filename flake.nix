@@ -1,5 +1,5 @@
 {
-  description = "Monorepo of rigup riglets";
+  description = "Opinionated Nix project templates and composable agent/tooling riglets";
   nixConfig = {
     extra-substituters = [ "https://cache.numtide.com" "https://rigup.cachix.org" ];
     extra-trusted-public-keys = [
