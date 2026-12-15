@@ -10,6 +10,8 @@ This repository uses [Rigup](https://github.com/YPares/rigup.nix) to compose tho
 
 A **riglet** is a composable capability: it can bundle documentation (often a `SKILL.md`), executable tools, and the configuration those tools need. Documentation is optional for tooling-only riglets; a skill-focused riglet can also be documentation-only. A **rig** combines riglets into a project environment: a development shell with the required tools on `PATH`, plus a generated `RIG.md` manifest that tells the agent what is available and when to use it.
 
+![Riglets architecture: projects select independent riglets, Rigup composes them into a rig, and the result provides tools, configuration and an agent-facing manifest.](assets/architecture.svg)
+
 For the composition model, skill naming convention, and how agents should use `RIG.md`, see **[Riglets, skills and the RIG.md manifest](docs/riglets-and-skills.md)**.
 
 ## Quick start
