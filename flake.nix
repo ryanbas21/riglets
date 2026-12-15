@@ -1,5 +1,5 @@
 {
-  description = "Monorepo of rigup riglets";
+  description = "Opinionated Nix project templates and composable agent/tooling riglets";
   nixConfig = {
     extra-substituters = [ "https://cache.numtide.com" "https://rigup.cachix.org" ];
     extra-trusted-public-keys = [
@@ -24,6 +24,12 @@
     };
     personal-dotfiles = {
       url = "github:ryanbas21/dotfiles";
+      flake = false;
+    };
+    # Separate routing policy so consumers can replace it without overriding
+    # the rest of the personal Pi configuration.
+    model-router = {
+      url = "path:./config/model-router";
       flake = false;
     };
   };

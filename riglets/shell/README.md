@@ -21,6 +21,27 @@ my-riglets = ["typescript", "shell"]
 
 Replace `typescript` with the language or other riglets your project uses. The repository's project templates include `shell` by default.
 
+## Enter the development environment with Fish
+
+Nix's `nix develop` starts Bash by default. It does not automatically select the shell in your `$SHELL` environment variable, even when Fish is your login shell.
+
+To use the rig's tools and Fish integrations in an interactive Fish session, run this from the project directory:
+
+```sh
+rigup build .
+nix develop --command fish
+```
+
+The `rigup build .` step builds the configured rig. The second command enters the Nix development environment and starts Fish inside it. You can also run `nix develop --command fish` directly if the rig has already been built. Nix searches parent directories for the flake, so this also works from a project subdirectory.
+
+Once Fish starts, the rig-local Fish configuration initializes zoxide's `z` and `zi` functions and fzf's key bindings and completions. For example:
+
+```fish
+z src
+```
+
+If you run plain `nix develop`, you will get Bash instead; Fish-specific commands such as `zoxide init fish | source` will not work in that Bash session. Start Fish with `nix develop --command fish` rather than evaluating Fish initialization in Bash.
+
 ## Opt out of individual tools
 
 All tools are enabled by default. Disable only the ones you do not want:

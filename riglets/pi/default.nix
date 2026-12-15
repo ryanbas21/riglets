@@ -1,16 +1,12 @@
 self:
 { pkgs, lib, system, config, ... }:
 let
-  # Reuse rigup's keyed module wrapper. Flatten its imports to get the
-  # upstream Pi module function (already bound to rigup's own self/input
-  # context), then capture its maintained entrypoint implementation.
-  upstreamPi = self.inputs.rigup.riglets.pi;
-  upstreamPiModule = (builtins.head (lib.flatten upstreamPi.imports)) {
-    inherit pkgs lib system config;
-  };
+  # Rigup does not currently expose a public platform-override hook for Pi.
+  # Keep the upstream implementation lookup isolated in one adapter.
+  upstreamEntrypoint = import ./upstream-entrypoint.nix;
 in
 {
-  imports = [ upstreamPi ];
+  imports = [ self.inputs.rigup.riglets.pi ];
 
   config = {
     riglets.pi = {
@@ -23,10 +19,10 @@ in
     };
 
     # Defer the platform test until the entrypoint is invoked. On Linux,
-    # delegate to rigup's upstream entrypoint; on Darwin, return no Pi
-    # entrypoint because llm-agents does not publish the Pi package there.
+    # delegate to Rigup's maintained implementation; on Darwin, omit it
+    # because llm-agents does not publish the Pi package there.
     entrypoint = lib.mkIf (lib.hasSuffix "-linux" system) (lib.mkForce (rig:
-      upstreamPiModule.config.entrypoint rig
+      upstreamEntrypoint self { inherit pkgs lib system config; } rig
     ));
   };
 }

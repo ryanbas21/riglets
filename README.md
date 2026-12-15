@@ -1,6 +1,12 @@
 # riglets
 
-A collection of [rigup](https://github.com/YPares/rigup.nix) riglets and project templates.
+A personal, opinionated toolkit for starting projects with Nix and bringing along the tools and agent workflows I like.
+
+The goal is to keep **agent setup independent from Nix project configuration**. Agent harnesses, preferences, skills, and supporting utilities should be reusable and opt-in rather than baked into every language environment. At the same time, project templates should make it quick to get a reproducible Nix development environment with sensible language tooling and a few useful defaults.
+
+This repository uses [Rigup](https://github.com/YPares/rigup.nix) to compose those pieces. Its riglets can provide Nix packages, configuration, and agent-facing knowledge; project templates provide a starting point for a new codebase. You can use the Nix development environment without adopting my agent setup, or compose in only the agent capabilities you want.
+
+**Maturity:** this is a new, personal project. Expect rough edges and breaking changes. It is provided as-is, without guarantees; review the Nix expressions and initialization scripts before using them, and use it at your own risk. Contributions and feedback are welcome, but compatibility and long-term support are not promised.
 
 A **riglet** is a composable capability: it can bundle documentation (often a `SKILL.md`), executable tools, and the configuration those tools need. Documentation is optional for tooling-only riglets; a skill-focused riglet can also be documentation-only. A **rig** combines riglets into a project environment: a development shell with the required tools on `PATH`, plus a generated `RIG.md` manifest that tells the agent what is available and when to use it.
 
@@ -78,16 +84,16 @@ Add only the capabilities you want to the project's `rigup.toml`. For example, t
 
 ```toml
 [rigs.default.riglets]
-my-riglets = ["haskell", "pi"]
-rigup = ["git-setup", "code-search", "lsp-servers"]
+my-riglets = ["haskell", "pi", "git-setup"]
+rigup = ["code-search", "lsp-servers"]
 ```
 
 To opt into the personal Pi setup and Obsidian skills as well:
 
 ```toml
 [rigs.default.riglets]
-my-riglets = ["haskell", "pi", "pi-personal", "obsidian"]
-rigup = ["git-setup", "code-search", "lsp-servers"]
+my-riglets = ["haskell", "pi", "pi-personal", "obsidian", "git-setup"]
+rigup = ["code-search", "lsp-servers"]
 ```
 
 You can instead select another harness, omit an agent harness entirely, or add only a reusable capability/skill riglet. A riglet does not need to be a skill-only package: tooling and the instructions that explain how to use it can live together. When a riglet is primarily a standalone skill, name it `<topic>-skill`; use `<topic>-skills` for a curated collection. Existing names remain stable for compatibility. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
@@ -100,7 +106,7 @@ See the **[Shell riglet README](riglets/shell/README.md)** for the complete opt-
 
 ## Override the personal model router
 
-The `pi-personal` riglet uses the `model-router` flake input. Riglets ships a working default at `config/model-router/model-router.json`, so no override is required. A consuming flake can provide its own directory and make Riglets follow it:
+The `pi-personal` riglet reads its routing policy from the `model-router` flake input. This repository provides a default at `config/model-router/model-router.json`, so no override is required. A consuming flake can provide its own directory and make Riglets follow it:
 
 ```nix
 inputs = {
@@ -178,9 +184,10 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | Riglet in this repository | Tools / purpose |
 | --- | --- |
 | `pi` | Rigup's Pi entrypoint and Bun runtime |
-| `pi-personal` | Personal Pi settings, extensions, model-router input, Herdr config, utilities and personal skills |
+| `pi-personal` | Personal Pi settings, extensions, overridable model-router config, Herdr config, utilities and personal skills |
 | `shell` | Composable interactive shell tools: zoxide, bat and fzf (each independently configurable) |
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
+| `git-setup` | Upstream Git tooling and safety defaults, with host Git identity/config preserved by this repository wrapper |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
 | `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; optional GHC package set |
 | `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
@@ -194,7 +201,7 @@ The table above lists riglets defined in this repository. Project examples also 
 
 | Upstream riglet | Purpose |
 | --- | --- |
-| `git-setup` | Git setup that inherits the host user's Git configuration |
+| `git-setup` | Upstream Git setup with Rigup-managed agent identity; use the local `my-riglets = ["git-setup"]` wrapper when you want to preserve host Git configuration |
 | `code-search` | Code search tools and workflows |
 | `lsp-servers` | Language-server tooling |
 
