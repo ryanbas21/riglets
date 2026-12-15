@@ -7,22 +7,22 @@ description: Build, test, format, lint, and review Haskell projects using this r
 
 Use this guide when working in a Haskell project. The companion rig provides GHC, Cabal, HLS, Fourmolu, HLint, and ghcid.
 
-## Build and test
+## Dependencies, build and test
 
+- Declare project dependencies in the package's `.cabal` file.
+- Let Cabal resolve and manage the project's package dependencies; do not add project libraries to the Nix rig configuration.
 - Build the project with `cabal build`.
 - Run the test suite with `cabal test`.
+- Use `cabal repl` for an interactive GHCi session with the package's declared dependencies.
 - Use `ghcid` for a fast edit/compile feedback loop.
-- Add project dependencies to the package's `.cabal` file and resolve them with Cabal.
+
+The rig supplies the compiler and development tools. Cabal owns the project package graph, keeping project dependencies alongside the project and allowing Cabal to construct the appropriate package environment.
 
 ## Formatting and linting
 
 - Format Haskell source with `fourmolu -i <files>`.
 - Lint source with `hlint src`.
 - Follow the formatting and lint configuration already present in the project.
-
-## GHC package environment
-
-The `ghc` and `ghci` executables in this rig are built with the libraries configured through the rig's `haskell.packages` option. This is a convenience set for interactive work, not a replacement for declaring dependencies in the project's `.cabal` file. Keep the package manifest authoritative.
 
 ## Project initialization
 

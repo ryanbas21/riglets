@@ -189,7 +189,7 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
 | `git-setup` | Upstream Git tooling and safety defaults, with host Git identity/config preserved by this repository wrapper |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
-| `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; optional GHC package set |
+| `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; Cabal manages project dependencies |
 | `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
 | `ocaml` | opam and system build tools; compiler, Dune and editor tools are managed by the project's opam switch |
 | `gleam` | Gleam compiler and language server, Erlang/OTP and Node.js 24 |
@@ -213,11 +213,9 @@ A project's `rigup.toml` selects the riglets that make up each rig. For example:
 [rigs.default.riglets]
 my-riglets = ["haskell"]       # this repository, using the flake input name "my-riglets"
 rigup = ["code-search"]        # riglets exported by rigup.nix
-
-[rigs.default.config.haskell]
-# Example Haskell riglet option: libraries available to ghc/ghci
-packages = ["bytestring", "text", "containers", "megaparsec"]
 ```
+
+The Haskell rig provides the compiler and development tools. Declare project libraries in the package's `.cabal` file and let Cabal resolve them; the rig does not maintain a separate GHC package list.
 
 The key under `[rigs.default.riglets]` must match a flake input name in your project's `flake.nix`. Use `self` for riglets defined in the project itself.
 
