@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920" role="img" aria-labelledby="title desc">
+  <title id="title">Riglets architecture</title>
+  <desc id="desc">A project selects independent riglets through rigup.toml. Rigup composes language, tooling, agent harness and knowledge riglets into a rig that provides a development shell, configuration and an agent-facing RIG.md manifest. An agent harness is optional.</desc>
+  <defs>
+    <style>
+      .heading{font:700 27px system-ui,sans-serif;fill:#172033}
+      .sub{font:500 17px system-ui,sans-serif;fill:#536176}
+      .label{font:700 19px system-ui,sans-serif;fill:#172033}
+      .body{font:500 15px system-ui,sans-serif;fill:#425168}
+      .small{font:500 13px system-ui,sans-serif;fill:#536176}
+      .frame{fill:#fff;stroke:#cbd5e1;stroke-width:2}
+      .project{fill:#f1f5f9;stroke:#94a3b8}
+      .lang{fill:#eaf2ff;stroke:#8db5f4}
+      .tools{fill:#e8f7f2;stroke:#80c9b0}
+      .harness{fill:#fff3e6;stroke:#e9b47d}
+      .knowledge{fill:#f4edff;stroke:#b9a0e8}
+      .core{fill:#172033;stroke:#172033}
+      .coretext{fill:#fff}
+      .output{fill:#f8fafc;stroke:#aab7c8}
+      .optional{stroke-dasharray:8 6}
+      .arrow{fill:none;stroke:#64748b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1200" height="920" rx="26" fill="#f8fafc"/>
+  <text x="600" y="58" text-anchor="middle" class="heading">Compose the environment you need</text>
+  <text x="600" y="88" text-anchor="middle" class="sub">Riglets are independent capabilities. A rig is the selected composition.</text>
+
+  <rect x="160" y="120" width="880" height="108" rx="16" class="frame project"/>
+  <text x="600" y="158" text-anchor="middle" class="label">1 · Project / template</text>
+  <text x="600" y="188" text-anchor="middle" class="body">rigup.toml selects riglets from this repository, other flakes, or the project itself</text>
+
+  <path d="M600 228 V267" class="arrow" marker-end="url(#arrow)"/>
+  <text x="620" y="252" class="small">select only what belongs</text>
+
+  <text x="600" y="300" text-anchor="middle" class="label">2 · Composable riglets</text>
+  <text x="600" y="324" text-anchor="middle" class="small">Each can contribute packages, configuration, knowledge — or a useful combination</text>
+
+  <rect x="85" y="350" width="490" height="145" rx="16" class="frame lang"/>
+  <text x="115" y="387" class="label">Language &amp; project environments</text>
+  <text x="115" y="418" class="body">Haskell · TypeScript · OCaml · Gleam</text>
+  <text x="115" y="444" class="body">PureScript · ReScript · Elm</text>
+  <text x="115" y="472" class="small">Compilers, build tools and project guidance</text>
+
+  <rect x="625" y="350" width="490" height="145" rx="16" class="frame tools"/>
+  <text x="655" y="387" class="label">Reusable tools &amp; capabilities</text>
+  <text x="655" y="418" class="body">Shell · Git-fzf · Git setup · Herdr</text>
+  <text x="655" y="444" class="body">Focused utilities with their own configuration</text>
+  <text x="655" y="472" class="small">Useful with or without an agent harness</text>
+
+  <rect x="85" y="520" width="490" height="145" rx="16" class="frame harness optional"/>
+  <text x="115" y="557" class="label">Agent harness &amp; preferences</text>
+  <text x="115" y="588" class="body">Pi · Pi-personal</text>
+  <text x="115" y="616" class="small">Harness integration is opt-in; personal settings stay separate</text>
+
+  <rect x="625" y="520" width="490" height="145" rx="16" class="frame knowledge"/>
+  <text x="655" y="557" class="label">Agent knowledge</text>
+  <text x="655" y="588" class="body">Obsidian skills · riglet-specific SKILL.md docs</text>
+  <text x="655" y="616" class="small">Portable guidance, selected only when useful</text>
+
+  <path d="M330 495 V690 H520 V718" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M870 495 V690 H680 V718" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M330 665 V690 H520" class="arrow"/>
+  <path d="M870 665 V690 H680" class="arrow"/>
+  <rect x="385" y="718" width="430" height="72" rx="16" class="core"/>
+  <text x="600" y="748" text-anchor="middle" class="label coretext">3 · Rigup composes the rig</text>
+  <text x="600" y="772" text-anchor="middle" class="small coretext">Nix flakes provide reproducible packages and configuration</text>
+
+  <path d="M600 790 V818" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="85" y="830" width="1030" height="48" rx="12" class="frame output"/>
+  <text x="600" y="860" text-anchor="middle" class="body">4 · One rig → development shell + tools on PATH · merged XDG config · RIG.md manifest + docs</text>
+  <text x="600" y="895" text-anchor="middle" class="small">Developers use the shell; an optional harness can read the manifest and matching riglet docs.</text>
+</svg>

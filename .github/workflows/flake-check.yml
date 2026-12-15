@@ -81,6 +81,20 @@ jobs:
           for initializer in templates/*/scripts/riglets-init; do
             bash -n "$initializer"
           done
+      - name: Test template initializer behavior
+        run: bash .github/scripts/test-template-initializers.sh
+      - name: Validate Agent Skills frontmatter
+        shell: bash
+        run: |
+          set -euo pipefail
+          for skill in riglets/*/docs/SKILL.md; do
+            [[ -f "$skill" ]] || continue
+            if [[ "$(head -n 1 "$skill")" != "---" ]] ||
+              ! awk 'NR > 1 && $0 == "---" { found = 1; exit } END { exit !found }' "$skill"; then
+              echo "Invalid Agent Skills frontmatter: $skill" >&2
+              exit 1
+            fi
+          done
       - name: Evaluate and build all riglet and composed-rig checks
         run: nix flake check --show-trace
       - name: Inspect generated RIG.md manifest

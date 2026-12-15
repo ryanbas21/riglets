@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: purescript description: Work on PureScript projects with the compiler, Spago and JavaScript tooling.
+---
+name: purescript
+description: Work on PureScript projects with the compiler, Spago and JavaScript tooling.
+---
 
 # PureScript
 

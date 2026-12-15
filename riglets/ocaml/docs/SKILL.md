@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: ocaml description: Work on OCaml and Melange projects with opam, dune and Node.js, using a per-project local switch.
+---
+name: ocaml
+description: Work on OCaml and Melange projects with opam, dune and Node.js, using a per-project local switch.
+---
 
 # OCaml and Melange
 

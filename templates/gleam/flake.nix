@@ -25,9 +25,6 @@
           shellHook = (old.shellHook or "") + ''
             if [ -f "$PWD/scripts/riglets-init" ]; then
               bash "$PWD/scripts/riglets-init"
-              if [ -d "$PWD/_opam" ] && command -v opam >/dev/null 2>&1; then
-                eval "$(opam env --switch=. --set-switch)"
-              fi
             fi
           '';
         });
