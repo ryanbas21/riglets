@@ -17,7 +17,6 @@ in
     meta = {
       description = "GHC, cabal, HLS, fourmolu, hlint and ghcid, plus conventions for Haskell work";
       intent = "cookbook";
-      disclosure = "lazy";
       status = "experimental";
       version = "0.1.0";
       whenToUse = [ "Building, testing, formatting or linting a Haskell project" "Writing or reviewing Haskell code" ];
