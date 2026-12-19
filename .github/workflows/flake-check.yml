@@ -130,8 +130,8 @@ jobs:
           done
 
   check-darwin:
-    # Keep macOS coverage on main without making every PR wait for a second runner.
-    if: github.event_name == 'push' && needs.changes.outputs.run_full_ci == 'true'
+    # Run macOS coverage on main and on automated flake-update PRs.
+    if: (github.event_name == 'push' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'automation/weekly-flake-updates')) || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'automation/weekly-flake-updates'))) && needs.changes.outputs.run_full_ci == 'true'
     needs: changes
     name: Check ${{ matrix.system }}
     strategy:
