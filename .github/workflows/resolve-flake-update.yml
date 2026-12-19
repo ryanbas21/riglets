@@ -1,0 +1,45 @@
+name: Merge or close flake update PR
+
+on:
+  workflow_run:
+    workflows: ["Nix flake checks"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  resolve-update:
+    if: startsWith(github.event.workflow_run.head_branch, 'automation/weekly-flake-updates')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge successful updates or close failed updates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          pr_number="$(gh pr list --repo "$REPOSITORY" --state open --head "$HEAD_BRANCH" --json number --jq '.[0].number // empty')"
+          if [[ -z "$pr_number" ]]; then
+            echo "No open pull request found for $HEAD_BRANCH."
+            exit 0
+          fi
+
+          pr_head_sha="$(gh pr view "$pr_number" --repo "$REPOSITORY" --json headRefOid --jq '.headRefOid')"
+          if [[ "$pr_head_sha" != "$HEAD_SHA" ]]; then
+            echo "Ignoring stale CI result for $HEAD_SHA; PR now points to $pr_head_sha."
+            exit 0
+          fi
+
+          if [[ "$CONCLUSION" == "success" ]]; then
+            gh pr merge "$pr_number" --repo "$REPOSITORY" --squash --delete-branch
+          else
+            echo "Flake update CI concluded with: $CONCLUSION"
+            gh pr close "$pr_number" --repo "$REPOSITORY" \
+              --comment "Closing this automated flake update because CI concluded with `$CONCLUSION`. Fix the issue and the next weekly update can try again."
+          fi
