@@ -38,8 +38,10 @@ jobs:
 
           if [[ "$CONCLUSION" == "success" ]]; then
             gh pr merge "$pr_number" --repo "$REPOSITORY" --squash --delete-branch
-          else
+          elif [[ "$CONCLUSION" == "failure" || "$CONCLUSION" == "timed_out" || "$CONCLUSION" == "action_required" ]]; then
             echo "Flake update CI concluded with: $CONCLUSION"
             gh pr close "$pr_number" --repo "$REPOSITORY" \
               --comment "Closing this automated flake update because CI concluded with `$CONCLUSION`. Fix the issue and the next weekly update can try again."
+          else
+            echo "Ignoring non-final CI conclusion: $CONCLUSION"
           fi
