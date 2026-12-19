@@ -131,7 +131,7 @@ jobs:
 
   check-darwin:
     # Run macOS coverage on main and on automated flake-update PRs.
-    if: (github.event_name == 'push' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'automation/weekly-flake-updates'))) && needs.changes.outputs.run_full_ci == 'true'
+    if: (github.event_name == 'push' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'automation/weekly-flake-updates')) || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'automation/weekly-flake-updates'))) && needs.changes.outputs.run_full_ci == 'true'
     needs: changes
     name: Check ${{ matrix.system }}
     strategy:
