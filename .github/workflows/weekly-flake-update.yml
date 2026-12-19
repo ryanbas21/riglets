@@ -76,3 +76,6 @@ jobs:
 
           The PR is merged automatically when the Linux and macOS Nix flake checks pass. It is closed automatically if CI fails."
           fi
+          # GITHUB_TOKEN-created PRs do not trigger pull_request workflows.
+          # Dispatch the same CI workflow explicitly against the update branch.
+          gh workflow run flake-check.yml --repo "$GITHUB_REPOSITORY" --ref "$UPDATE_BRANCH"
