@@ -79,11 +79,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797070823,
-        "narHash": "sha256-/B+y7dI1eHfbuZ7MEiYqpQCgeBhGR4QiaCD9+ceXsrM=",
+        "lastModified": 1797827212,
+        "narHash": "sha256-kH3yOaAsoMD9OuveGpuv0q1bkbr73Rfu18eJtKN04ws=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "58a16a31ac76f5b75393c8351f836236ea570650",
+        "rev": "0514d242fe44cc40c30fc344e2084b05e8ec04fc",
         "type": "github"
       },
       "original": {
@@ -92,13 +92,25 @@
         "type": "github"
       }
     },
+    "model-router": {
+      "flake": false,
+      "locked": {
+        "path": "./config/model-router",
+        "type": "path"
+      },
+      "original": {
+        "path": "./config/model-router",
+        "type": "path"
+      },
+      "parent": []
+    },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796878850,
-        "narHash": "sha256-TlmpqH6o1ciXoNPdBIHY8RT2AiH9EOpE5wBr7PCz4eI=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "aa994752b26810444f71141fd14eb427c0748824",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -127,28 +139,17 @@
     "obsidian-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1795714998,
-        "narHash": "sha256-OBqGXILvtpMiwe7ErNVeY71j2FCO2mSwNomu0T+4ngU=",
+        "lastModified": 1797270654,
+        "narHash": "sha256-Xk2U/52txz+Yei9IW0Uv24PmZIDKpasWYjt/bURRzKs=",
         "owner": "obsidianmd",
         "repo": "obsidian-skills",
-        "rev": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+        "rev": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
         "type": "github"
       },
       "original": {
         "owner": "obsidianmd",
         "repo": "obsidian-skills",
         "type": "github"
-      }
-    },
-    "model-router": {
-      "flake": false,
-      "locked": {
-        "path": "./config/model-router",
-        "type": "path"
-      },
-      "original": {
-        "path": "./config/model-router",
-        "type": "path"
       }
     },
     "personal-dotfiles": {
@@ -178,11 +179,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796997975,
-        "narHash": "sha256-4dVyx0irPDQN1orh0DoQX+cWTed+u0gu84PCqslVkKU=",
+        "lastModified": 1797827780,
+        "narHash": "sha256-frbc5lN6TZGHMcHX1wE+L7WuC3uy/HAbzoaXroLic+o=",
         "owner": "YPares",
         "repo": "rigup.nix",
-        "rev": "013e944d3bb1185f19cf1e45fa9a08f3a5d71729",
+        "rev": "2963680213f29f779cc20b30a885fc6f64fef7f6",
         "type": "github"
       },
       "original": {
@@ -194,10 +195,10 @@
     "root": {
       "inputs": {
         "llm-agents": "llm-agents",
+        "model-router": "model-router",
         "nixpkgs": "nixpkgs",
         "obsidian-skills": "obsidian-skills",
         "personal-dotfiles": "personal-dotfiles",
-        "model-router": "model-router",
         "rigup": "rigup"
       }
     },
