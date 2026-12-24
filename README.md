@@ -166,6 +166,31 @@ After initialization, add project dependencies and build/test with the language'
 
 For Melange, start from the OCaml template, add and pin Melange in the project's opam dependencies, and configure its Dune integration. Node.js is included in the OCaml rig for running generated JavaScript. Follow the Melange documentation for the version pinned by your project.
 
+## Choose global or project-local language servers
+
+Language toolchain riglets do not install language servers by default. This keeps the project environment useful whether an editor or agent uses globally installed servers or packages its own servers.
+
+To use globally installed servers, select only the language toolchain riglet (for example, `typescript`, `haskell`, or `elm`). Make sure the server executable is available on the environment's `PATH`.
+
+To pin a server in the Rigup environment, add its separate LSP riglet to the same composition:
+
+```toml
+[rigs.default.riglets]
+my-riglets = ["typescript", "typescript-lsp", "shell"]
+```
+
+The available pairs are:
+
+| Language toolchain | Optional local LSP riglet |
+| --- | --- |
+| `typescript` | `typescript-lsp` |
+| `haskell` | `haskell-lsp` |
+| `elm` | `elm-lsp` |
+
+The TypeScript LSP riglet provides the Effect-aware wrapper needed by the configured Pi LSP tools. It is intentionally separate from the TypeScript compiler/toolchain riglet. When you prefer a global TypeScript server, omit `typescript-lsp`; Pi's LSP extension can resolve the server from the environment's `PATH` (or use its own configured installation behavior).
+
+This split is opt-in and does not change the language templates' default compositions. A project can choose local servers independently of the editor it uses; Neovim configuration remains outside this repository.
+
 ## Available riglets
 
 | Riglet in this repository | Tools / purpose |
@@ -177,13 +202,16 @@ For Melange, start from the OCaml template, add and pin Melange in the project's
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
 | `git-setup` (local wrapper) | Imports upstream Git tooling and safety defaults, while preserving host Git identity/config |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
-| `haskell` | GHC, Cabal, Haskell Language Server, Fourmolu, HLint and ghcid; Cabal manages project dependencies |
-| `typescript` | Node.js 24, pnpm, TypeScript compiler and TypeScript language server |
+| `haskell` | GHC, Cabal, Fourmolu, HLint and ghcid; Cabal manages project dependencies |
+| `haskell-lsp` | Optional project-local Haskell Language Server |
+| `typescript` | Node.js 24, pnpm and TypeScript compiler |
+| `typescript-lsp` | Optional project-local TypeScript language server with the Effect initialization shim used by Pi's LSP tools |
 | `ocaml` | opam and system build tools; compiler, Dune and editor tools are managed by the project's opam switch |
 | `gleam` | Gleam compiler and language server, Erlang/OTP and Node.js 24 |
 | `purescript` | PureScript compiler, Spago, Node.js 24 and esbuild |
 | `rescript` | Node.js 24 and pnpm; projects pin their ReScript compiler and editor tooling |
-| `elm` | Elm compiler, elm-format and elm-language-server |
+| `elm` | Elm compiler and elm-format |
+| `elm-lsp` | Optional project-local Elm language server |
 
 The table above lists capabilities maintained in this repository. The local `git-setup` entry is intentionally only an adapter: it imports the upstream `git-setup` module and changes the identity configuration so the host user's Git identity is preserved.
 

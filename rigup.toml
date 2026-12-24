@@ -12,6 +12,10 @@ self = ["pi", "pi-personal", "herdr", "obsidian", "git-fzf", "shell"]
 self = ["haskell", "git-setup", "git-fzf", "shell"]
 rigup = ["code-search", "lsp-servers"]
 
+[rigs.haskell-local-lsp.riglets]
+self = ["haskell", "haskell-lsp", "git-setup", "git-fzf", "shell"]
+rigup = ["code-search", "lsp-servers"]
+
 [rigs.purescript.riglets]
 self = ["purescript", "git-setup", "git-fzf", "shell"]
 rigup = ["code-search", "lsp-servers"]
@@ -24,6 +28,10 @@ rigup = ["code-search", "lsp-servers"]
 self = ["typescript", "git-setup", "git-fzf", "shell"]
 rigup = ["code-search", "lsp-servers"]
 
+[rigs.typescript-local-lsp.riglets]
+self = ["typescript", "typescript-lsp", "git-setup", "git-fzf", "shell"]
+rigup = ["code-search", "lsp-servers"]
+
 [rigs.rescript.riglets]
 self = ["rescript", "git-fzf", "shell"]
 
@@ -33,4 +41,8 @@ rigup = ["code-search", "lsp-servers"]
 
 [rigs.elm.riglets]
 self = ["elm", "git-setup", "git-fzf", "shell"]
+rigup = ["code-search", "lsp-servers"]
+
+[rigs.elm-local-lsp.riglets]
+self = ["elm", "elm-lsp", "git-setup", "git-fzf", "shell"]
 rigup = ["code-search", "lsp-servers"]

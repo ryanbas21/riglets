@@ -1,11 +1,11 @@
 ---
 name: elm
-description: Build, test, format and develop Elm applications with the Elm compiler and language server.
+description: Build, test, format and develop Elm applications with the Elm compiler and formatter.
 ---
 
 # Elm
 
-The rig provides the Elm compiler, elm-format and elm-language-server. Elm applications use `elm.json` to declare their Elm version, source directories and package dependencies. Keep the compiler and package versions compatible with the project's manifest.
+The rig provides the Elm compiler and elm-format. Elm applications use `elm.json` to declare their Elm version, source directories and package dependencies. Keep the compiler and package versions compatible with the project's manifest.
 
 ## Project workflow
 
@@ -17,7 +17,7 @@ The rig provides the Elm compiler, elm-format and elm-language-server. Elm appli
 
 ## Editor support
 
-Use `elm-language-server` as the editor language-server executable. Launch it from the project root so it can discover `elm.json` and the package cache.
+The Elm toolchain riglet does not install a language server. Use a globally available `elm-language-server`, or add the `elm-lsp` riglet when you want the server supplied by the project's Nix environment. Launch it from the project root so it can discover `elm.json` and the package cache.
 
 ## Elm architecture and conventions
 
