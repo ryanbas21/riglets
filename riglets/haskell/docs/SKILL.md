@@ -5,7 +5,7 @@ description: Build, test, format, lint, and review Haskell projects using this r
 
 # Haskell
 
-Use this guide when working in a Haskell project. The companion rig provides GHC, Cabal, HLS, Fourmolu, HLint, and ghcid.
+Use this guide when working in a Haskell project. The companion rig provides GHC, Cabal, Fourmolu, HLint and ghcid.
 
 ## Dependencies, build and test
 
@@ -23,6 +23,10 @@ The rig supplies the compiler and development tools. Cabal owns the project pack
 - Format Haskell source with `fourmolu -i <files>`.
 - Lint source with `hlint src`.
 - Follow the formatting and lint configuration already present in the project.
+
+## Language server
+
+The Haskell toolchain riglet does not install HLS. Use a globally available `haskell-language-server-wrapper`, or add the `haskell-lsp` riglet when you want HLS supplied by the project's Nix environment.
 
 ## Project initialization
 
