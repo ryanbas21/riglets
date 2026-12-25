@@ -198,7 +198,7 @@ This split is opt-in and does not change the language templates' default composi
 | Riglet in this repository | Tools / purpose |
 | --- | --- |
 | `pi` | Rigup's Pi entrypoint and Bun runtime |
-| `pi-personal` | Personal Pi settings, extensions, overridable model-router config, supporting tools and personal skills |
+| `pi-personal` | Personal Pi preferences, extensions, overridable model-router config and supporting tools |
 | `herdr` | Herdr terminal workspace manager and its independent personal configuration, keybindings and plugin actions (Linux package) |
 | `shell` | Composable interactive shell tools: zoxide, bat and fzf (each independently configurable) |
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
