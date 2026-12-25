@@ -49,7 +49,7 @@ self = ["typescript", "obsidian"]
 
 The keys (`self`, `rigup`, and any other flake input name) identify where the selected riglets come from. The values are riglet names exported by that flake. There is no central skill registry: Nix flakes are the distribution and dependency mechanism.
 
-Keep project compositions intentional. Language tooling should not implicitly pull in a harness, personal preferences, or unrelated skill collections. Use imports inside a riglet only when it has a genuine dependency on another riglet; otherwise, compose them at the rig level.
+Keep project compositions intentional. Put language-specific knowledge alongside its language toolchain (for example, Haskell design guidance in `haskell`). Put cross-language workflows in their own opt-in riglets (for example, a Ralph Loop playbook). Avoid umbrella skill bundles: select only the capabilities relevant to the active project or task. Language tooling should not implicitly pull in a harness, personal preferences, or unrelated skills. Use imports inside a riglet only when it has a genuine dependency on another riglet; otherwise, compose them at the rig level.
 
 ## Write discoverable skill documentation
 
