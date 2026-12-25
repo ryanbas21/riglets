@@ -46,3 +46,6 @@ rigup = ["code-search", "lsp-servers"]
 [rigs.elm-local-lsp.riglets]
 self = ["elm", "elm-lsp", "git-setup", "git-fzf", "shell"]
 rigup = ["code-search", "lsp-servers"]
+
+[rigs.ralph-loop.riglets]
+self = ["pi", "ralph-loop-skill"]
