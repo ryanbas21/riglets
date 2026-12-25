@@ -28,6 +28,10 @@ The rig supplies the compiler and development tools. Cabal owns the project pack
 
 The Haskell toolchain riglet does not install HLS. Use a globally available `haskell-language-server-wrapper`, or add the `haskell-lsp` riglet when you want HLS supplied by the project's Nix environment.
 
+## Code design and refactoring
+
+Read [code-design.md](code-design.md) when writing, reviewing, or refactoring Haskell modules; introducing domain types or internal seams; reducing duplication; or extracting algebraic/pure logic. It contains the Haskell-specific design heuristics and refactoring checklist.
+
 ## Project initialization
 
 The Haskell template initializes a project on first shell entry only when no Cabal package exists. It runs:
