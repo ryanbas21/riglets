@@ -104,7 +104,7 @@ my-riglets = ["haskell", "pi", "pi-personal", "herdr", "obsidian", "git-setup"]
 rigup = ["code-search", "lsp-servers"]
 ```
 
-You can instead select another harness, omit an agent harness entirely, or add only a reusable capability/skill riglet. A riglet does not need to be a skill-only package: tooling and the instructions that explain how to use it can live together. When a riglet is primarily a standalone skill, name it `<topic>-skill`; use `<topic>-skills` for a curated collection. Existing names remain stable for compatibility. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. `herdr` is a separate terminal-workspace capability and can be composed with Pi, another harness, or no agent harness at all. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
+You can instead select another harness, omit an agent harness entirely, or add only a reusable capability/skill riglet. A riglet does not need to be a skill-only package: tooling and the instructions that explain how to use it can live together. When a riglet is primarily a standalone skill, name it `<topic>-skill`; use `<topic>-skills` for a curated collection. Existing names remain stable for compatibility. `pi-personal` is explicitly personal configuration; it is never a dependency of a language riglet. It contains preferences and extensions, not a catch-all skill library. Skills live with the language or workflow they describe and are selected independently. `herdr` is a separate terminal-workspace capability and can be composed with Pi, another harness, or no agent harness at all. The `ryan-agents` rig exported by this repository is a convenience composition for this maintainer's own setup, not a default for projects.
 
 To launch the configured Pi entrypoint, run `rigup run .#default`. Leave `pi` out when you want only the development shell.
 
@@ -202,7 +202,7 @@ This split is opt-in and does not change the language templates' default composi
 | `git-fzf` | fzf-powered Git object pickers and Fish/Bash/Zsh shell bindings |
 | `git-setup` (local wrapper) | Imports upstream Git tooling and safety defaults, while preserving host Git identity/config |
 | `obsidian` | Official [Obsidian skills](https://github.com/obsidianmd/obsidian-skills): Markdown, Bases, Canvas, CLI, Headless, Defuddle and Knap |
-| `haskell` | GHC, Cabal, Fourmolu, HLint and ghcid; Cabal manages project dependencies |
+| `haskell` | GHC, Cabal, Fourmolu, HLint and ghcid; Cabal manages project dependencies; includes Haskell code-design guidance |
 | `haskell-lsp` | Optional project-local Haskell Language Server |
 | `typescript` | Node.js 24, pnpm and TypeScript compiler |
 | `typescript-lsp` | Optional project-local TypeScript language server with the Effect initialization shim used by Pi's LSP tools |
@@ -212,6 +212,7 @@ This split is opt-in and does not change the language templates' default composi
 | `rescript` | Node.js 24 and pnpm; projects pin their ReScript compiler and editor tooling |
 | `elm` | Elm compiler and elm-format |
 | `elm-lsp` | Optional project-local Elm language server |
+| `ralph-loop-skill` | Optional Pi Ralph Loop instructions and RALPH.md task templates |
 
 The table above lists capabilities maintained in this repository. The local `git-setup` entry is intentionally only an adapter: it imports the upstream `git-setup` module and changes the identity configuration so the host user's Git identity is preserved.
 
