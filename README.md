@@ -108,6 +108,8 @@ You can instead select another harness, omit an agent harness entirely, or add o
 
 To launch the configured Pi entrypoint, run `rigup run .#default`. Leave `pi` out when you want only the development shell.
 
+Workflow-specific knowledge stays opt-in. For example, compose `pi` with `ralph-loop-skill` when a task needs the Ralph Loop playbook; ordinary language rigs do not include it.
+
 ### Shell tools
 
 The project templates also include the composable `shell` riglet by default. It provides `zoxide` (the `z` command), `bat`, and `fzf`; each tool can be disabled independently in `rigup.toml`. You can keep all three, opt out of just one, or disable the whole set.
