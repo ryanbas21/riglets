@@ -92,6 +92,18 @@
         "type": "github"
       }
     },
+    "model-router": {
+      "flake": false,
+      "locked": {
+        "path": "./config/model-router",
+        "type": "path"
+      },
+      "original": {
+        "path": "./config/model-router",
+        "type": "path"
+      },
+      "parent": []
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796878850,
@@ -140,17 +152,6 @@
         "type": "github"
       }
     },
-    "model-router": {
-      "flake": false,
-      "locked": {
-        "path": "./config/model-router",
-        "type": "path"
-      },
-      "original": {
-        "path": "./config/model-router",
-        "type": "path"
-      }
-    },
     "personal-dotfiles": {
       "flake": false,
       "locked": {
@@ -194,10 +195,10 @@
     "root": {
       "inputs": {
         "llm-agents": "llm-agents",
+        "model-router": "model-router",
         "nixpkgs": "nixpkgs",
         "obsidian-skills": "obsidian-skills",
         "personal-dotfiles": "personal-dotfiles",
-        "model-router": "model-router",
         "rigup": "rigup"
       }
     },
