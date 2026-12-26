@@ -22,12 +22,6 @@
       url = "github:obsidianmd/obsidian-skills";
       flake = false;
     };
-    personal-dotfiles = {
-      url = "github:ryanbas21/dotfiles";
-      flake = false;
-    };
-    # Separate routing policy so consumers can replace it without overriding
-    # the rest of the personal Pi configuration.
     model-router = {
       url = "path:./config/model-router";
       flake = false;
@@ -54,8 +48,6 @@
         rescript = { path = ./templates/rescript; description = "ReScript project with a rigup rig"; };
         elm = { path = ./templates/elm; description = "Elm application with a rigup rig"; };
       };
-      # direnv loads this shell from the repository root. Keep it backed by
-      # a real rig so $RIG_MANIFEST and the rig's tools are available there.
       devShells = forAllSystems (pkgs: {
         default = rigupOutputs.rigs.${pkgs.system}.ryan-agents.shell;
       });

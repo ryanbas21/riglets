@@ -6,22 +6,12 @@ let
       "${pkgs.nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "$@"
   '';
 
-  # configRoot is XDG_CONFIG_HOME for wrapped rig tools. Pi's own files
-  # live under .pi and are materialized by the deployment adapter.
   personalConfig = pkgs.runCommandLocal "pi-personal-config" { } ''
     mkdir -p "$out"
     cp -R ${./config}/. "$out/"
     chmod -R u+w "$out"
-    # Model routing is deployment policy, supplied by an overridable flake input.
     cp ${self.inputs.model-router}/model-router.json \
       "$out/.pi/agent/model-router.json"
-
-    # Preserve the existing personal skill library as part of this riglet.
-    mkdir -p "$out/.pi/agent/skills"
-    for skill in ${self.inputs.personal-dotfiles}/pi/.pi/agent/skills/*; do
-      [ -d "$skill" ] || continue
-      ln -s "$skill" "$out/.pi/agent/skills/$(basename "$skill")"
-    done
   '';
 in
 {
@@ -42,12 +32,12 @@ in
     ];
 
     meta = {
-      description = "Personal Pi preferences, extensions, skills and supporting tools";
+      description = "Personal Pi preferences, extensions and supporting tools";
       intent = "base";
       disclosure = "none";
       status = "stable";
       version = "0.2.0";
-      keywords = [ "pi" "personal" "preferences" "extensions" "skills" ];
+      keywords = [ "pi" "personal" "preferences" "extensions" ];
     };
   };
 }

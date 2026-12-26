@@ -152,20 +152,15 @@
         "type": "github"
       }
     },
-    "personal-dotfiles": {
+    "model-router": {
       "flake": false,
       "locked": {
-        "lastModified": 1788113982,
-        "narHash": "sha256-D+IlY21VPoiOsQfnCUs84gnVYbpZ/FMzh4Nmojgoivo=",
-        "owner": "ryanbas21",
-        "repo": "dotfiles",
-        "rev": "af79d180bb1b01439f3991b5967d4932928af4c0",
-        "type": "github"
+        "path": "./config/model-router",
+        "type": "path"
       },
       "original": {
-        "owner": "ryanbas21",
-        "repo": "dotfiles",
-        "type": "github"
+        "path": "./config/model-router",
+        "type": "path"
       }
     },
     "rigup": {
@@ -198,7 +193,7 @@
         "model-router": "model-router",
         "nixpkgs": "nixpkgs",
         "obsidian-skills": "obsidian-skills",
-        "personal-dotfiles": "personal-dotfiles",
+        "model-router": "model-router",
         "rigup": "rigup"
       }
     },

@@ -5,7 +5,7 @@ description: Build, test, type-check, and maintain TypeScript and Node.js projec
 
 # TypeScript
 
-Use this guide when working in a TypeScript or Node.js project. The companion rig provides Node.js 24, pnpm, the TypeScript compiler, and the TypeScript language server.
+Use this guide when working in a TypeScript or Node.js project. The companion rig provides Node.js 24, pnpm and the TypeScript compiler.
 
 ## Dependencies and project setup
 
@@ -21,7 +21,9 @@ Use this guide when working in a TypeScript or Node.js project. The companion ri
 
 ## Language server
 
-Use `typescript-language-server` from the project root. If the project has `@effect/language-service` installed, the rig's wrapper adds that plugin to the TypeScript language server initialization. This is conditional on the package being present in the current workspace.
+The TypeScript toolchain riglet does not install a language server. Use a globally available `typescript-language-server`, or add the `typescript-lsp` riglet to the rig when you want the server provided by Nix.
+
+The local `typescript-lsp` riglet provides a wrapper for Pi's `pi-lsp-tools`, which cannot send LSP initialization options. When `@effect/language-service` is installed in the workspace, that wrapper adds it to the TypeScript language server initialization. Keep this LSP riglet separate from the base TypeScript toolchain so projects can choose global or project-local server provisioning.
 
 ## Formatting and linting
 
