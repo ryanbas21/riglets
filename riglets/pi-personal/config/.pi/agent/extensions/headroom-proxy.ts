@@ -31,8 +31,6 @@ const waitUntilListening = async (
   const deadline = Date.now() + startupTimeoutMs;
 
   while (Date.now() < deadline) {
-    // Do not spend the full startup timeout waiting for a process that has
-    // already failed to spawn or exited.
     if (hasSpawnError() || child.exitCode !== null || child.signalCode !== null) {
       return false;
     }
@@ -56,7 +54,7 @@ export default function headroomProxy(pi: ExtensionAPI) {
     }
 
     let spawnError = false;
-    const process = spawn(
+    const childProcess = spawn(
       "headroom",
       [
         "proxy",
@@ -75,24 +73,26 @@ export default function headroomProxy(pi: ExtensionAPI) {
       ],
       { stdio: "ignore", detached: false },
     );
-    child = process;
+    child = childProcess;
     ownsProxy = true;
 
-    // spawn() reports missing executables and other launch failures via an
-    // asynchronous error event. Always handle it to avoid an uncaught error.
-    process.once("error", () => {
+    childProcess.once("error", () => {
       spawnError = true;
     });
 
-    if (await waitUntilListening(process, () => spawnError)) {
+    if (await waitUntilListening(childProcess, () => spawnError)) {
       ctx.ui.setStatus("headroom-proxy", `ready :${port}`);
       return;
     }
 
-    if (process.exitCode === null && process.signalCode === null && !spawnError) {
-      process.kill("SIGTERM");
+    if (
+      childProcess.exitCode === null &&
+      childProcess.signalCode === null &&
+      !spawnError
+    ) {
+      childProcess.kill("SIGTERM");
     }
-    if (child === process) child = undefined;
+    if (child === childProcess) child = undefined;
     ownsProxy = false;
     ctx.ui.setStatus("headroom-proxy", "failed");
     ctx.ui.notify(
