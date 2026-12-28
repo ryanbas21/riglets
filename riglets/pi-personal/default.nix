@@ -23,11 +23,12 @@ in
       self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.plannotator
       self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.plannotator-tui
       (lib.lowPrio pkgs.nodejs)
+      (lib.lowPrio pkgs.git)
       nodeGyp
       pkgs.python3
+      pkgs.uv
       pkgs.gnumake
       pkgs.gcc
-      (lib.lowPrio pkgs.git)
       pkgs.which
     ];
 

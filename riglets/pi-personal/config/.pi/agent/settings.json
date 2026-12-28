@@ -6,7 +6,7 @@
     "npm:pi-resource-center",
     "npm:pi-cache-optimizer",
     "npm:pi-codex-search",
-    "npm:context-mode",
+    "npm:pi-blackhole@0.6.2",
     "npm:@plannotator/pi-extension",
     "npm:pi-studio",
     "npm:pi-schedule-prompt",
@@ -15,10 +15,7 @@
     "npm:@ayulab/oh-my-pi",
     "git:github.com/gotgenes/pi-packages",
     "npm:@yeliu84/pi-model-router",
-    {
-      "source": "npm:@ryan_nookpi/pi-extension-headroom",
-      "url": "127.0.0.1:6767"
-    },
+
     "npm:@davehardy20/pi-lsp-tools",
     "npm:@slix/obsidian-notes",
     {
