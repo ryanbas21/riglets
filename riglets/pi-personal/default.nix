@@ -23,18 +23,21 @@ in
       self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.plannotator
       self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.plannotator-tui
       (lib.lowPrio pkgs.nodejs)
+      (lib.lowPrio pkgs.git)
       nodeGyp
       pkgs.python3
+      pkgs.uv
       pkgs.gnumake
       pkgs.gcc
-      (lib.lowPrio pkgs.git)
       pkgs.which
     ];
+
+    docs = ./docs;
 
     meta = {
       description = "Personal Pi preferences, extensions and supporting tools";
       intent = "base";
-      disclosure = "none";
+      disclosure = "full";
       status = "stable";
       version = "0.2.0";
       keywords = [ "pi" "personal" "preferences" "extensions" ];
