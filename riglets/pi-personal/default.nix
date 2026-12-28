@@ -32,12 +32,10 @@ in
       pkgs.which
     ];
 
-    docs = ./docs;
-
     meta = {
       description = "Personal Pi preferences, extensions and supporting tools";
       intent = "base";
-      disclosure = "eager";
+      disclosure = "none";
       status = "stable";
       version = "0.2.0";
       keywords = [ "pi" "personal" "preferences" "extensions" ];
