@@ -10,7 +10,10 @@ const defaultUpstream = "https://api.anthropic.com";
 const isListening = (): Promise<boolean> =>
   new Promise((resolve) => {
     const socket = createConnection({ host, port });
+    let settled = false;
     const settle = (value: boolean) => {
+      if (settled) return;
+      settled = true;
       socket.removeAllListeners();
       socket.destroy();
       resolve(value);
@@ -21,10 +24,18 @@ const isListening = (): Promise<boolean> =>
     socket.setTimeout(750, () => settle(false));
   });
 
-const waitUntilListening = async (): Promise<boolean> => {
+const waitUntilListening = async (
+  child: ChildProcess,
+  hasSpawnError: () => boolean,
+): Promise<boolean> => {
   const deadline = Date.now() + startupTimeoutMs;
 
   while (Date.now() < deadline) {
+    // Do not spend the full startup timeout waiting for a process that has
+    // already failed to spawn or exited.
+    if (hasSpawnError() || child.exitCode !== null || child.signalCode !== null) {
+      return false;
+    }
     if (await isListening()) return true;
     await new Promise((resolve) => setTimeout(resolve, 200));
   }
@@ -44,7 +55,8 @@ export default function headroomProxy(pi: ExtensionAPI) {
       return;
     }
 
-    child = spawn(
+    let spawnError = false;
+    const process = spawn(
       "headroom",
       [
         "proxy",
@@ -63,29 +75,41 @@ export default function headroomProxy(pi: ExtensionAPI) {
       ],
       { stdio: "ignore", detached: false },
     );
+    child = process;
     ownsProxy = true;
 
-    if (await waitUntilListening()) {
+    // spawn() reports missing executables and other launch failures via an
+    // asynchronous error event. Always handle it to avoid an uncaught error.
+    process.once("error", () => {
+      spawnError = true;
+    });
+
+    if (await waitUntilListening(process, () => spawnError)) {
       ctx.ui.setStatus("headroom-proxy", `ready :${port}`);
       return;
     }
 
-    child.kill("SIGTERM");
-    child = undefined;
+    if (process.exitCode === null && process.signalCode === null && !spawnError) {
+      process.kill("SIGTERM");
+    }
+    if (child === process) child = undefined;
     ownsProxy = false;
     ctx.ui.setStatus("headroom-proxy", "failed");
     ctx.ui.notify(
-      `Headroom proxy did not start on ${host}:${port}; check that headroom is on PATH.`,
+      `Headroom proxy failed to start on ${host}:${port}; verify that headroom is installed and on PATH.`,
       "error",
     );
   });
 
   pi.on("session_shutdown", async (_event, ctx) => {
     ctx.ui.setStatus("headroom-proxy", undefined);
-    if (!ownsProxy || !child || child.exitCode !== null) return;
-
-    child.kill("SIGTERM");
+    const ownedChild = child;
     child = undefined;
+    if (!ownsProxy || !ownedChild) return;
+
     ownsProxy = false;
+    if (ownedChild.exitCode === null && ownedChild.signalCode === null) {
+      ownedChild.kill("SIGTERM");
+    }
   });
 }
